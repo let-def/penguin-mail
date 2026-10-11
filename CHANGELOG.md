@@ -5,6 +5,10 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 
 ## Unreleased
 
+### New
+
+- Put mail on a named topic from its right-click menu or by dragging it onto a topic, and drag it out of one to take it off; the list shows nearby mail of each topic together, unread first, and on Gmail and on IMAP servers that store keywords your other devices see the same topics.
+
 ### Fixed
 
 - A Fastmail or other JMAP account no longer stops syncing after the computer wakes from sleep, which left its messages on “Loading…”.
