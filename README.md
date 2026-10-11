@@ -142,6 +142,10 @@ and an IMAP account its rules over ManageSieve.
   there with its marks and date, and Undo brings it back.
 - **A sidebar you arrange.** Choose which mailboxes and accounts show, reorder
   them, mark a whole folder read, and mute one account's notifications.
+- **Topics** gather mail about one piece of work into a bundle in the
+  list, without moving it out of the inbox. Set one from the right-click
+  menu or by dragging mail onto a bundle; they sync through Gmail labels
+  and IMAP keywords. See [docs/topics.md](docs/topics.md).
 - **Export** a conversation or a selection as mbox, or one message as `.eml`.
 
 ### Gmail settings
