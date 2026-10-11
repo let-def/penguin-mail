@@ -23,6 +23,7 @@ pub mod sign_in_page;
 pub mod smart;
 pub mod subject;
 mod target;
+pub mod topic;
 pub mod translate;
 
 pub use category::Category;
@@ -591,6 +592,10 @@ pub struct ThreadSummary {
     /// pay one pointer for it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub recipient: Option<Box<Address>>,
+    /// The topics a message of the thread is in, by name, in no
+    /// particular order.
+    #[serde(default)]
+    pub topics: Vec<String>,
 }
 
 /// Quick conditions applied together to the rows of the current mailbox.
