@@ -13,7 +13,7 @@ use gtk::prelude::*;
 use gtk::{gdk, glib};
 use mailrs_domain::{Target, ThreadSummary};
 
-use super::Row;
+use super::{Row, Shown};
 use crate::ui::thread_row::{RowButton, RowButtons, ThreadRow};
 
 /// Runs a click on a row's button.
@@ -31,7 +31,7 @@ pub(super) struct Acts {
 type Shared = Rc<RefCell<Option<Rc<Acts>>>>;
 
 pub(super) struct Pointed {
-    rows: Rc<RefCell<Vec<Row>>>,
+    shown: Rc<RefCell<Shown>>,
     acts: Shared,
     view: glib::WeakRef<gtk::ListView>,
     /// Where the pointer is in the list, while it is over it.
@@ -50,9 +50,9 @@ pub(super) struct Pointed {
 }
 
 impl Pointed {
-    pub(super) fn new(rows: Rc<RefCell<Vec<Row>>>) -> Pointed {
+    pub(super) fn new(shown: Rc<RefCell<Shown>>) -> Pointed {
         Pointed {
-            rows,
+            shown,
             acts: Shared::default(),
             view: glib::WeakRef::new(),
             at: Cell::new(None),
@@ -213,7 +213,7 @@ impl Pointed {
             before.show_buttons(RowButtons::default(), true);
         }
         self.over.set(now.as_ref());
-        let row = now.as_ref().and_then(|widget| shown(widget, &self.rows));
+        let row = now.as_ref().and_then(|widget| shown(widget, &self.shown));
         let mail = row.as_deref().map(Target::from_row);
         // The same mail in a new row was only redrawn, as after a click, so
         // its buttons stay up rather than fade in again.
@@ -228,16 +228,17 @@ impl Pointed {
     }
 }
 
-/// The mail `widget` shows.
-fn shown(widget: &ThreadRow, rows: &Rc<RefCell<Vec<Row>>>) -> Option<Row> {
+/// The mail `widget` shows. A position names an item of the model, and
+/// only some items are rows.
+fn shown(widget: &ThreadRow, rows: &Rc<RefCell<Shown>>) -> Option<Row> {
     let position = widget.position()?;
-    rows.borrow().get(position as usize).map(Rc::clone)
+    rows.borrow().row_at(position as usize).map(Rc::clone)
 }
 
 /// Hands a click on one of the buttons of `row` to the window, with the
 /// mail the row shows. The selection stays as it is, so nothing opens and
 /// nothing is marked read.
-pub(super) fn wire(row: &ThreadRow, rows: &Rc<RefCell<Vec<Row>>>, acts: &Shared) {
+pub(super) fn wire(row: &ThreadRow, rows: &Rc<RefCell<Shown>>, acts: &Shared) {
     let (trash, flag) = row.buttons();
     for (button, which) in [(trash, RowButton::Trash), (flag, RowButton::Flag)] {
         let (weak, rows, acts) = (row.downgrade(), Rc::clone(rows), Rc::clone(acts));
