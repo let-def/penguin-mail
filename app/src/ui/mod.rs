@@ -38,6 +38,7 @@ pub mod key_import;
 pub mod link_preview;
 #[cfg(any(target_os = "macos", test))]
 mod mac_text_keys;
+pub mod topic_picker;
 #[cfg(target_os = "macos")]
 pub use mac_text_keys::install as mac_text_keys_install;
 #[cfg(test)]
