@@ -13748,122 +13748,132 @@ msgstr "보라 깃발 표시함"
 msgid "Flagged gray"
 msgstr "회색 깃발 표시함"
 
-#: client/src/press/words.rs:30 client/src/press/words.rs:130
+#: client/src/press/words.rs:30 client/src/press/words.rs:134
 msgid "Labels changed"
 msgstr "라벨을 변경했습니다"
 
+#: client/src/press/words.rs:32
+#, fuzzy
+msgid "Added to {topic}"
+msgstr "사진 추가"
+
 #: client/src/press/words.rs:34
+#, fuzzy
+msgid "Removed from topic"
+msgstr "즐겨찾기에서 제거"
+
+#: client/src/press/words.rs:38
 msgid "Unmuted"
 msgstr "알림을 켰습니다"
 
-#: client/src/press/words.rs:36
+#: client/src/press/words.rs:40
 msgid "Muted {count} conversation"
 msgid_plural "Muted {count} conversations"
 msgstr[0] "대화 {count}개의 알림을 껐습니다"
 
-#: client/src/press/words.rs:42
+#: client/src/press/words.rs:46
 msgid "Muted {count} message"
 msgid_plural "Muted {count} messages"
 msgstr[0] "메시지 {count}개의 알림을 껐습니다"
 
-#: client/src/press/words.rs:48
+#: client/src/press/words.rs:52
 msgid "Unmuted {count} conversation"
 msgid_plural "Unmuted {count} conversations"
 msgstr[0] "대화 {count}개의 알림을 켰습니다"
 
-#: client/src/press/words.rs:54
+#: client/src/press/words.rs:58
 msgid "Unmuted {count} message"
 msgid_plural "Unmuted {count} messages"
 msgstr[0] "메시지 {count}개의 알림을 켰습니다"
 
-#: client/src/press/words.rs:66
+#: client/src/press/words.rs:70
 msgid "Dismissed {count} follow-up"
 msgid_plural "Dismissed {count} follow-ups"
 msgstr[0] "후속 조치 {count}개를 해제했습니다"
 
-#: client/src/press/words.rs:75
+#: client/src/press/words.rs:79
 msgid "Archived"
 msgstr "보관했습니다"
 
-#: client/src/press/words.rs:77
+#: client/src/press/words.rs:81
 msgid "Archived {count} conversation"
 msgid_plural "Archived {count} conversations"
 msgstr[0] "대화 {count}개를 보관했습니다"
 
-#: client/src/press/words.rs:83
+#: client/src/press/words.rs:87
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "메시지 {count}개를 보관했습니다"
 
-#: client/src/press/words.rs:88
+#: client/src/press/words.rs:92
 msgid "Moved to Trash"
 msgstr "휴지통으로 이동했습니다"
 
-#: client/src/press/words.rs:90
+#: client/src/press/words.rs:94
 msgid "Moved {count} conversation to Trash"
 msgid_plural "Moved {count} conversations to Trash"
 msgstr[0] "대화 {count}개를 휴지통으로 이동했습니다"
 
-#: client/src/press/words.rs:96
+#: client/src/press/words.rs:100
 msgid "Moved {count} message to Trash"
 msgid_plural "Moved {count} messages to Trash"
 msgstr[0] "메시지 {count}개를 휴지통으로 이동했습니다"
 
-#: client/src/press/words.rs:101
+#: client/src/press/words.rs:105
 msgid "Marked as junk"
 msgstr "스팸으로 표시했습니다"
 
-#: client/src/press/words.rs:103
+#: client/src/press/words.rs:107
 msgid "Marked {count} conversation as junk"
 msgid_plural "Marked {count} conversations as junk"
 msgstr[0] "대화 {count}개를 스팸으로 표시했습니다"
 
-#: client/src/press/words.rs:109
+#: client/src/press/words.rs:113
 msgid "Marked {count} message as junk"
 msgid_plural "Marked {count} messages as junk"
 msgstr[0] "메시지 {count}개를 스팸으로 표시했습니다"
 
-#: client/src/press/words.rs:114
+#: client/src/press/words.rs:118
 msgid "Moved to the Inbox"
 msgstr "받은편지함으로 이동했습니다"
 
-#: client/src/press/words.rs:116
+#: client/src/press/words.rs:120
 msgid "Moved {count} conversation to the Inbox"
 msgid_plural "Moved {count} conversations to the Inbox"
 msgstr[0] "대화 {count}개를 받은편지함으로 이동했습니다"
 
-#: client/src/press/words.rs:122
+#: client/src/press/words.rs:126
 msgid "Moved {count} message to the Inbox"
 msgid_plural "Moved {count} messages to the Inbox"
 msgstr[0] "메시지 {count}개를 받은편지함으로 이동했습니다"
 
-#: client/src/press/words.rs:139
+#: client/src/press/words.rs:143
 msgid "Nothing to undo"
 msgstr "실행 취소할 작업 없음"
 
-#: client/src/press/words.rs:143
+#: client/src/press/words.rs:147
 msgid "{action} undone"
 msgstr "{action} 실행을 취소했습니다"
 
-#: client/src/press/words.rs:152
+#: client/src/press/words.rs:156
 msgid "Deleted forever"
 msgstr "영구 삭제했습니다"
 
-#: client/src/press/words.rs:154
+#: client/src/press/words.rs:158
 msgid "Deleted {count} conversation forever"
 msgid_plural "Deleted {count} conversations forever"
 msgstr[0] "대화 {count}개를 영구 삭제했습니다"
 
-#: client/src/press/words.rs:160
+#: client/src/press/words.rs:164
 msgid "Deleted {count} message forever"
 msgid_plural "Deleted {count} messages forever"
 msgstr[0] "메시지 {count}개를 영구 삭제했습니다"
 
-#: client/src/press/words.rs:171
+#: client/src/press/words.rs:175
 msgid "Added {person} to VIPs"
 msgstr "{person}을(를) VIP에 추가했습니다"
 
-#: client/src/press/words.rs:172
+#: client/src/press/words.rs:176
 msgid "Removed {person} from VIPs"
 msgstr "{person}을(를) VIP에서 제거했습니다"
 
@@ -17286,21 +17296,35 @@ msgstr[0] "{count}초"
 msgid "a minute"
 msgstr "1분"
 
-#: sync/src/actions.rs:136 sync/src/actions.rs:926 sync/src/actions.rs:1033
+#: sync/src/actions.rs:141 sync/src/actions.rs:934 sync/src/actions.rs:1041
 msgid "Change labels"
 msgstr "라벨 변경"
 
-#: sync/src/actions.rs:139
+#: sync/src/actions.rs:144
 msgid "Move to {mailbox}"
 msgstr "{mailbox}(으)로 이동"
 
-#: sync/src/actions.rs:472
+#: sync/src/actions.rs:146
+#, fuzzy
+msgid "Add to {topic}"
+msgstr "사진 추가"
+
+#: sync/src/actions.rs:147
+#, fuzzy
+msgid "Remove from Topic"
+msgstr "즐겨찾기에서 제거"
+
+#: sync/src/actions.rs:479
 msgid "Delete Forever failed: {reason}"
 msgstr "영구 삭제 실패: {reason}"
 
-#: sync/src/actions.rs:787 sync/src/actions.rs:917
+#: sync/src/actions.rs:795 sync/src/actions.rs:925
 msgid "This mail has moved since, so Undo left it where it is."
 msgstr "그동안 메일이 이동하여 실행 취소 시 현재 위치에 그대로 두었습니다."
+
+#: sync/src/actions.rs:1249
+msgid "“{topic}” cannot name a topic."
+msgstr ""
 
 #: sync/src/actions/carry.rs:80
 msgid "That account has no Inbox."

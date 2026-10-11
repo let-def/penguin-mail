@@ -13267,137 +13267,145 @@ msgstr ""
 msgid "Flagged gray"
 msgstr ""
 
-#: client/src/press/words.rs:30 client/src/press/words.rs:130
+#: client/src/press/words.rs:30 client/src/press/words.rs:134
 msgid "Labels changed"
 msgstr ""
 
+#: client/src/press/words.rs:32
+msgid "Added to {topic}"
+msgstr ""
+
 #: client/src/press/words.rs:34
+msgid "Removed from topic"
+msgstr ""
+
+#: client/src/press/words.rs:38
 msgid "Unmuted"
 msgstr ""
 
-#: client/src/press/words.rs:36
+#: client/src/press/words.rs:40
 msgid "Muted {count} conversation"
 msgid_plural "Muted {count} conversations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:42
+#: client/src/press/words.rs:46
 msgid "Muted {count} message"
 msgid_plural "Muted {count} messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:48
+#: client/src/press/words.rs:52
 msgid "Unmuted {count} conversation"
 msgid_plural "Unmuted {count} conversations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:54
+#: client/src/press/words.rs:58
 msgid "Unmuted {count} message"
 msgid_plural "Unmuted {count} messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:66
+#: client/src/press/words.rs:70
 msgid "Dismissed {count} follow-up"
 msgid_plural "Dismissed {count} follow-ups"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:75
+#: client/src/press/words.rs:79
 msgid "Archived"
 msgstr ""
 
-#: client/src/press/words.rs:77
+#: client/src/press/words.rs:81
 msgid "Archived {count} conversation"
 msgid_plural "Archived {count} conversations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:83
+#: client/src/press/words.rs:87
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:88
+#: client/src/press/words.rs:92
 msgid "Moved to Trash"
 msgstr ""
 
-#: client/src/press/words.rs:90
+#: client/src/press/words.rs:94
 msgid "Moved {count} conversation to Trash"
 msgid_plural "Moved {count} conversations to Trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:96
+#: client/src/press/words.rs:100
 msgid "Moved {count} message to Trash"
 msgid_plural "Moved {count} messages to Trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:101
+#: client/src/press/words.rs:105
 msgid "Marked as junk"
 msgstr ""
 
-#: client/src/press/words.rs:103
+#: client/src/press/words.rs:107
 msgid "Marked {count} conversation as junk"
 msgid_plural "Marked {count} conversations as junk"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:109
+#: client/src/press/words.rs:113
 msgid "Marked {count} message as junk"
 msgid_plural "Marked {count} messages as junk"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:114
+#: client/src/press/words.rs:118
 msgid "Moved to the Inbox"
 msgstr ""
 
-#: client/src/press/words.rs:116
+#: client/src/press/words.rs:120
 msgid "Moved {count} conversation to the Inbox"
 msgid_plural "Moved {count} conversations to the Inbox"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:122
+#: client/src/press/words.rs:126
 msgid "Moved {count} message to the Inbox"
 msgid_plural "Moved {count} messages to the Inbox"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:139
+#: client/src/press/words.rs:143
 msgid "Nothing to undo"
 msgstr ""
 
-#: client/src/press/words.rs:143
+#: client/src/press/words.rs:147
 msgid "{action} undone"
 msgstr ""
 
-#: client/src/press/words.rs:152
+#: client/src/press/words.rs:156
 msgid "Deleted forever"
 msgstr ""
 
-#: client/src/press/words.rs:154
+#: client/src/press/words.rs:158
 msgid "Deleted {count} conversation forever"
 msgid_plural "Deleted {count} conversations forever"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:160
+#: client/src/press/words.rs:164
 msgid "Deleted {count} message forever"
 msgid_plural "Deleted {count} messages forever"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/press/words.rs:171
+#: client/src/press/words.rs:175
 msgid "Added {person} to VIPs"
 msgstr ""
 
-#: client/src/press/words.rs:172
+#: client/src/press/words.rs:176
 msgid "Removed {person} from VIPs"
 msgstr ""
 
@@ -16759,20 +16767,32 @@ msgstr[1] ""
 msgid "a minute"
 msgstr ""
 
-#: sync/src/actions.rs:136 sync/src/actions.rs:926 sync/src/actions.rs:1033
+#: sync/src/actions.rs:141 sync/src/actions.rs:934 sync/src/actions.rs:1041
 msgid "Change labels"
 msgstr ""
 
-#: sync/src/actions.rs:139
+#: sync/src/actions.rs:144
 msgid "Move to {mailbox}"
 msgstr ""
 
-#: sync/src/actions.rs:472
+#: sync/src/actions.rs:146
+msgid "Add to {topic}"
+msgstr ""
+
+#: sync/src/actions.rs:147
+msgid "Remove from Topic"
+msgstr ""
+
+#: sync/src/actions.rs:479
 msgid "Delete Forever failed: {reason}"
 msgstr ""
 
-#: sync/src/actions.rs:787 sync/src/actions.rs:917
+#: sync/src/actions.rs:795 sync/src/actions.rs:925
 msgid "This mail has moved since, so Undo left it where it is."
+msgstr ""
+
+#: sync/src/actions.rs:1249
+msgid "“{topic}” cannot name a topic."
 msgstr ""
 
 #: sync/src/actions/carry.rs:80

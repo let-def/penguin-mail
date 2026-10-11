@@ -14364,137 +14364,147 @@ msgstr "Σημαία μωβ"
 msgid "Flagged gray"
 msgstr "Σημαία γκρι"
 
-#: client/src/press/words.rs:30 client/src/press/words.rs:130
+#: client/src/press/words.rs:30 client/src/press/words.rs:134
 msgid "Labels changed"
 msgstr "Οι ετικέτες άλλαξαν"
 
+#: client/src/press/words.rs:32
+#, fuzzy
+msgid "Added to {topic}"
+msgstr "Προσθήκη φωτογραφίας"
+
 #: client/src/press/words.rs:34
+#, fuzzy
+msgid "Removed from topic"
+msgstr "Αφαίρεση από τα Αγαπημένα"
+
+#: client/src/press/words.rs:38
 msgid "Unmuted"
 msgstr "Η σίγαση καταργήθηκε"
 
-#: client/src/press/words.rs:36
+#: client/src/press/words.rs:40
 msgid "Muted {count} conversation"
 msgid_plural "Muted {count} conversations"
 msgstr[0] "Σίγαση {count} συζήτησης"
 msgstr[1] "Σίγαση {count} συζητήσεων"
 
-#: client/src/press/words.rs:42
+#: client/src/press/words.rs:46
 msgid "Muted {count} message"
 msgid_plural "Muted {count} messages"
 msgstr[0] "Σίγαση {count} μηνύματος"
 msgstr[1] "Σίγαση {count} μηνυμάτων"
 
-#: client/src/press/words.rs:48
+#: client/src/press/words.rs:52
 msgid "Unmuted {count} conversation"
 msgid_plural "Unmuted {count} conversations"
 msgstr[0] "Κατάργηση σίγασης {count} συζήτησης"
 msgstr[1] "Κατάργηση σίγασης {count} συζητήσεων"
 
-#: client/src/press/words.rs:54
+#: client/src/press/words.rs:58
 msgid "Unmuted {count} message"
 msgid_plural "Unmuted {count} messages"
 msgstr[0] "Κατάργηση σίγασης {count} μηνύματος"
 msgstr[1] "Κατάργηση σίγασης {count} μηνυμάτων"
 
-#: client/src/press/words.rs:66
+#: client/src/press/words.rs:70
 msgid "Dismissed {count} follow-up"
 msgid_plural "Dismissed {count} follow-ups"
 msgstr[0] "Απορρίφθηκε {count} παρακολούθηση"
 msgstr[1] "Απορρίφθηκαν {count} παρακολουθήσεις"
 
-#: client/src/press/words.rs:75
+#: client/src/press/words.rs:79
 msgid "Archived"
 msgstr "Αρχειοθετήθηκε"
 
-#: client/src/press/words.rs:77
+#: client/src/press/words.rs:81
 msgid "Archived {count} conversation"
 msgid_plural "Archived {count} conversations"
 msgstr[0] "Αρχειοθετήθηκε {count} συζήτηση"
 msgstr[1] "Αρχειοθετήθηκαν {count} συζητήσεις"
 
-#: client/src/press/words.rs:83
+#: client/src/press/words.rs:87
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "Αρχειοθετήθηκε {count} μήνυμα"
 msgstr[1] "Αρχειοθετήθηκαν {count} μηνύματα"
 
-#: client/src/press/words.rs:88
+#: client/src/press/words.rs:92
 msgid "Moved to Trash"
 msgstr "Μετακινήθηκε στον Κάδο απορριμμάτων"
 
-#: client/src/press/words.rs:90
+#: client/src/press/words.rs:94
 msgid "Moved {count} conversation to Trash"
 msgid_plural "Moved {count} conversations to Trash"
 msgstr[0] "Μετακινήθηκε {count} συζήτηση στον Κάδο απορριμμάτων"
 msgstr[1] "Μετακινήθηκαν {count} συζητήσεις στον Κάδο απορριμμάτων"
 
-#: client/src/press/words.rs:96
+#: client/src/press/words.rs:100
 msgid "Moved {count} message to Trash"
 msgid_plural "Moved {count} messages to Trash"
 msgstr[0] "Μετακινήθηκε {count} μήνυμα στον Κάδο απορριμμάτων"
 msgstr[1] "Μετακινήθηκαν {count} μηνύματα στον Κάδο απορριμμάτων"
 
-#: client/src/press/words.rs:101
+#: client/src/press/words.rs:105
 msgid "Marked as junk"
 msgstr "Σημάνθηκε ως ανεπιθύμητο"
 
-#: client/src/press/words.rs:103
+#: client/src/press/words.rs:107
 msgid "Marked {count} conversation as junk"
 msgid_plural "Marked {count} conversations as junk"
 msgstr[0] "Σημάνθηκε {count} συζήτηση ως ανεπιθύμητη"
 msgstr[1] "Σημάνθηκαν {count} συζητήσεις ως ανεπιθύμητες"
 
-#: client/src/press/words.rs:109
+#: client/src/press/words.rs:113
 msgid "Marked {count} message as junk"
 msgid_plural "Marked {count} messages as junk"
 msgstr[0] "Σημάνθηκε {count} μήνυμα ως ανεπιθύμητο"
 msgstr[1] "Σημάνθηκαν {count} μηνύματα ως ανεπιθύμητα"
 
-#: client/src/press/words.rs:114
+#: client/src/press/words.rs:118
 msgid "Moved to the Inbox"
 msgstr "Μετακινήθηκε στα Εισερχόμενα"
 
-#: client/src/press/words.rs:116
+#: client/src/press/words.rs:120
 msgid "Moved {count} conversation to the Inbox"
 msgid_plural "Moved {count} conversations to the Inbox"
 msgstr[0] "Μετακινήθηκε {count} συζήτηση στα Εισερχόμενα"
 msgstr[1] "Μετακινήθηκαν {count} συζητήσεις στα Εισερχόμενα"
 
-#: client/src/press/words.rs:122
+#: client/src/press/words.rs:126
 msgid "Moved {count} message to the Inbox"
 msgid_plural "Moved {count} messages to the Inbox"
 msgstr[0] "Μετακινήθηκε {count} μήνυμα στα Εισερχόμενα"
 msgstr[1] "Μετακινήθηκαν {count} μηνύματα στα Εισερχόμενα"
 
-#: client/src/press/words.rs:139
+#: client/src/press/words.rs:143
 msgid "Nothing to undo"
 msgstr "Τίποτα για αναίρεση"
 
-#: client/src/press/words.rs:143
+#: client/src/press/words.rs:147
 msgid "{action} undone"
 msgstr "Αναιρέθηκε: {action}"
 
-#: client/src/press/words.rs:152
+#: client/src/press/words.rs:156
 msgid "Deleted forever"
 msgstr "Διαγράφηκε οριστικά"
 
-#: client/src/press/words.rs:154
+#: client/src/press/words.rs:158
 msgid "Deleted {count} conversation forever"
 msgid_plural "Deleted {count} conversations forever"
 msgstr[0] "Διαγράφηκε οριστικά {count} συζήτηση"
 msgstr[1] "Διαγράφηκαν οριστικά {count} συζητήσεις"
 
-#: client/src/press/words.rs:160
+#: client/src/press/words.rs:164
 msgid "Deleted {count} message forever"
 msgid_plural "Deleted {count} messages forever"
 msgstr[0] "Διαγράφηκε οριστικά {count} μήνυμα"
 msgstr[1] "Διαγράφηκαν οριστικά {count} μηνύματα"
 
-#: client/src/press/words.rs:171
+#: client/src/press/words.rs:175
 msgid "Added {person} to VIPs"
 msgstr "Ο/Η {person} προστέθηκε στις επαφές VIP"
 
-#: client/src/press/words.rs:172
+#: client/src/press/words.rs:176
 msgid "Removed {person} from VIPs"
 msgstr "Ο/Η {person} αφαιρέθηκε από τις επαφές VIP"
 
@@ -18040,23 +18050,37 @@ msgstr[1] "{count} δευτερόλεπτα"
 msgid "a minute"
 msgstr "ένα λεπτό"
 
-#: sync/src/actions.rs:136 sync/src/actions.rs:926 sync/src/actions.rs:1033
+#: sync/src/actions.rs:141 sync/src/actions.rs:934 sync/src/actions.rs:1041
 msgid "Change labels"
 msgstr "Αλλαγή ετικετών"
 
-#: sync/src/actions.rs:139
+#: sync/src/actions.rs:144
 msgid "Move to {mailbox}"
 msgstr "Μετακίνηση στο {mailbox}"
 
-#: sync/src/actions.rs:472
+#: sync/src/actions.rs:146
+#, fuzzy
+msgid "Add to {topic}"
+msgstr "Προσθήκη φωτογραφίας"
+
+#: sync/src/actions.rs:147
+#, fuzzy
+msgid "Remove from Topic"
+msgstr "Αφαίρεση από τα Αγαπημένα"
+
+#: sync/src/actions.rs:479
 msgid "Delete Forever failed: {reason}"
 msgstr "Η οριστική διαγραφή απέτυχε: {reason}"
 
-#: sync/src/actions.rs:787 sync/src/actions.rs:917
+#: sync/src/actions.rs:795 sync/src/actions.rs:925
 msgid "This mail has moved since, so Undo left it where it is."
 msgstr ""
 "Αυτό το μήνυμα έχει μετακινηθεί στο μεταξύ, οπότε η αναίρεση το άφησε εκεί "
 "που είναι."
+
+#: sync/src/actions.rs:1249
+msgid "“{topic}” cannot name a topic."
+msgstr ""
 
 #: sync/src/actions/carry.rs:80
 msgid "That account has no Inbox."
