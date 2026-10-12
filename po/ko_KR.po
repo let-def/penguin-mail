@@ -1647,7 +1647,7 @@ msgstr "일치하는 시간대가 없습니다."
 #: app/src/ui/calendar/editor.rs:2093 app/src/ui/composer/mod.rs:500
 #: app/src/ui/rules/run.rs:70 app/src/ui/tasks/mod.rs:160
 #: app/src/ui/tasks/mod.rs:164 app/src/ui/thread_list.rs:809
-#: app/src/ui/thread_list.rs:815 app/src/ui/thread_list.rs:2583
+#: app/src/ui/thread_list.rs:815 app/src/ui/thread_list.rs:2630
 msgid "More"
 msgstr "더 보기"
 
