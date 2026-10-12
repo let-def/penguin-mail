@@ -2436,7 +2436,7 @@ msgstr "Fuso horário"
 #: app/src/ui/calendar/editor.rs:2095 app/src/ui/composer/mod.rs:505
 #: app/src/ui/rules/run.rs:76 app/src/ui/tasks/mod.rs:193
 #: app/src/ui/tasks/mod.rs:197 app/src/ui/thread_list.rs:796
-#: app/src/ui/thread_list.rs:802 app/src/ui/thread_list.rs:2465
+#: app/src/ui/thread_list.rs:802 app/src/ui/thread_list.rs:2512
 msgid "More"
 msgstr "Mais"
 
