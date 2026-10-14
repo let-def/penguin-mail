@@ -28,6 +28,8 @@ pub enum Change {
     ShowBookingCards(bool),
     ReadBookingsWithAssistant(bool),
     FileAwayAlerts(bool),
+    /// Bundles in the list, from the button beside Search.
+    GroupTopics(bool),
     MarkRead(MarkRead),
     FollowSelectionDirection(bool),
     RemoteImages(RemoteImages),
@@ -370,6 +372,7 @@ impl Change {
             Change::ShowBookingCards(on) => settings.show_booking_cards = on,
             Change::ReadBookingsWithAssistant(on) => settings.read_bookings_with_assistant = on,
             Change::FileAwayAlerts(on) => settings.file_away_alerts = on,
+            Change::GroupTopics(on) => settings.group_topics = on,
             Change::MarkRead(when) => settings.mark_read = when,
             Change::FollowSelectionDirection(on) => settings.follow_selection_direction = on,
             Change::RemoteImages(when) => settings.remote_images = when,
@@ -908,6 +911,9 @@ settable! {
         // decide, not something the assistant flips.
         encrypt_when_possible,
         flag_color,
+        // A button beside Search turns bundles on and off, the person's
+        // own view of the list like inbox_categories.
+        group_topics,
         hidden_addresses,
         inbox_categories,
         // A new language only arrives with a restart, and the assistant can
@@ -1154,6 +1160,7 @@ impl Effects {
             show_booking_cards,
             read_bookings_with_assistant,
             file_away_alerts,
+            group_topics,
             mark_read,
             follow_selection_direction,
             remote_images,
@@ -1253,6 +1260,8 @@ impl Effects {
         // Send commits, and the rest are read when they are needed, so
         // changing one saves the file and stops there.
         let _quiet = (
+            // The list's button relays the list itself as it toggles.
+            group_topics,
             mark_read,
             follow_selection_direction,
             remote_images,
@@ -2237,6 +2246,7 @@ mod tests {
                 calendar: "work".into(),
                 muted: true,
             },
+            Change::GroupTopics(false),
             Change::SkillEnabled {
                 id: "claude-code/pdf".into(),
                 on: true,
