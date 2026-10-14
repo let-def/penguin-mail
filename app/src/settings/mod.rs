@@ -39,6 +39,8 @@ pub struct Settings {
     /// Whether a sign-in alert and a code that has stopped working are
     /// archived as they are read.
     pub file_away_alerts: bool,
+    /// Draw nearby mail of one topic together in the list, as bundles.
+    pub group_topics: bool,
     pub mark_read: MarkRead,
     pub follow_selection_direction: bool,
     pub remote_images: RemoteImages,
@@ -635,6 +637,7 @@ impl Default for Settings {
             show_booking_cards: true,
             read_bookings_with_assistant: true,
             file_away_alerts: false,
+            group_topics: true,
             mark_read: MarkRead::Immediately,
             follow_selection_direction: true,
             remote_images: RemoteImages::Ask,
@@ -1592,6 +1595,17 @@ mod tests {
             (read.space, read.calendar_view, read.show_declined_events),
             (Space::Mail, CalendarView::Week, false)
         );
+    }
+
+    #[test]
+    fn a_file_from_before_topics_groups_them_and_remembers_turning_it_off() {
+        let read: Settings = toml::from_str("threading = false\n").expect("an old file reads");
+        assert!(read.group_topics);
+        let mut settings = read;
+        Change::GroupTopics(false).apply(&mut settings);
+        let written = toml::to_string(&settings).expect("settings serialise");
+        let read: Settings = toml::from_str(&written).expect("and come back");
+        assert!(!read.group_topics);
     }
 
     #[test]
