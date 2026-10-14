@@ -8,7 +8,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 ### New
 
 - Let a message action run by itself on new mail, for every account or one, such as a script or an AI agent that labels and flags each message as it arrives. Turn on New Mail in the action's dialog in Preferences, under Reading. It is off until you do, runs one program at a time, and never runs on mail an account already had.
-- Put mail on a named topic from its right-click menu or by dragging it onto a topic, and drag it out of one to take it off; the list shows nearby mail of each topic together, unread first, and on Gmail and on IMAP servers that store keywords your other devices see the same topics.
+- Put mail on a named topic from its right-click menu or by dragging it onto a topic, and drag it out of one to take it off; the list shows nearby mail of each topic together, unread first, and on Gmail and on IMAP servers that store keywords your other devices see the same topics. The Group by Topic button beside Search turns the grouping off and on.
 
 ### Improved
 
