@@ -283,7 +283,7 @@ msgstr "Проверить обновления"
 msgid "Icon sets and their licenses"
 msgstr "Наборы значков и их лицензии"
 
-#: app/src/ui/about.rs:287 app/src/ui/window.rs:3992
+#: app/src/ui/about.rs:287 app/src/ui/window.rs:4024
 msgid "About Penguin Mail"
 msgstr "О программе Penguin Mail"
 
@@ -721,13 +721,13 @@ msgstr ""
 msgid "Choose a Model"
 msgstr "Выбрать модель"
 
-#: app/src/ui/assistant.rs:117 app/src/ui/window.rs:4113
-#: app/src/ui/window.rs:4114
+#: app/src/ui/assistant.rs:117 app/src/ui/window.rs:4145
+#: app/src/ui/window.rs:4146
 msgid "Detach"
 msgstr "Открепить"
 
 #: app/src/ui/assistant.rs:118 app/src/ui/key_import.rs:184
-#: app/src/ui/key_import.rs:188 app/src/ui/window.rs:5209
+#: app/src/ui/key_import.rs:188 app/src/ui/window.rs:5244
 #: app/src/ui/window/cards.rs:375
 msgid "Close"
 msgstr "Закрыть"
@@ -1687,8 +1687,8 @@ msgstr "Подходящих часовых поясов нет."
 
 #: app/src/ui/calendar/editor.rs:2093 app/src/ui/composer/mod.rs:500
 #: app/src/ui/rules/run.rs:70 app/src/ui/tasks/mod.rs:160
-#: app/src/ui/tasks/mod.rs:164 app/src/ui/thread_list.rs:819
-#: app/src/ui/thread_list.rs:825 app/src/ui/thread_list.rs:2644
+#: app/src/ui/tasks/mod.rs:164 app/src/ui/thread_list.rs:883
+#: app/src/ui/thread_list.rs:889 app/src/ui/thread_list.rs:2733
 msgid "More"
 msgstr "Ещё"
 
@@ -1849,7 +1849,7 @@ msgstr "%a"
 #: app/src/ui/calendar/mod.rs:2408 app/src/ui/composer/mod.rs:1708
 #: app/src/ui/rules/run.rs:280 app/src/ui/theme_gallery.rs:465
 #: app/src/ui/undo_lane.rs:31 app/src/ui/undo_lane.rs:69
-#: app/src/ui/window.rs:4490 app/src/ui/window/cards.rs:132
+#: app/src/ui/window.rs:4525 app/src/ui/window/cards.rs:132
 #: app/src/ui/window/in_flight.rs:80 app/src/ui/window/scheduled.rs:99
 msgid "Undo"
 msgstr "Отменить"
@@ -2070,7 +2070,7 @@ msgstr "Отключить напоминания"
 msgid "Original Color"
 msgstr "Исходный цвет"
 
-#: app/src/ui/calendar/sidebar.rs:1273 app/src/ui/window.rs:3946
+#: app/src/ui/calendar/sidebar.rs:1273 app/src/ui/window.rs:3978
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -2272,7 +2272,7 @@ msgstr "Запросить уведомление о прочтении"
 #: app/src/ui/composer/mod.rs:455 app/src/ui/composer/mod.rs:817
 #: app/src/ui/composer/mod.rs:1887 app/src/ui/contact_card.rs:167
 #: app/src/ui/contacts/person.rs:300 app/src/ui/contacts/person.rs:305
-#: app/src/ui/contacts/person.rs:308 app/src/ui/thread_list.rs:1015
+#: app/src/ui/contacts/person.rs:308 app/src/ui/thread_list.rs:1079
 msgid "New Message"
 msgstr "Новое сообщение"
 
@@ -2759,7 +2759,7 @@ msgstr "Не удалось сохранить контакт: {reason}"
 #: app/src/ui/contacts_prefs.rs:253 app/src/ui/contacts_prefs.rs:261
 #: app/src/ui/contacts_prefs.rs:266 app/src/ui/contacts_prefs.rs:275
 #: app/src/ui/preferences/google_route.rs:233 app/src/ui/sidebar.rs:488
-#: app/src/ui/sidebar.rs:1002 app/src/ui/window.rs:3973
+#: app/src/ui/sidebar.rs:1002 app/src/ui/window.rs:4005
 msgid "Contacts"
 msgstr "Контакты"
 
@@ -2819,7 +2819,7 @@ msgstr "Посмотреть фото"
 msgid "Every conversation with this person"
 msgstr "Вся переписка с этим человеком"
 
-#: app/src/ui/contacts/person.rs:301 app/src/ui/thread_list.rs:763
+#: app/src/ui/contacts/person.rs:301 app/src/ui/thread_list.rs:820
 msgid "New Message (C)"
 msgstr "Новое сообщение (C)"
 
@@ -2952,7 +2952,7 @@ msgstr "Переслать"
 
 #: app/src/ui/conversation.rs:170 app/src/ui/conversation.rs:468
 #: app/src/ui/conversation.rs:592 app/src/ui/toolbar/customize.rs:27
-#: app/src/ui/window.rs:3955
+#: app/src/ui/window.rs:3987
 msgid "Print…"
 msgstr "Печать…"
 
@@ -2966,7 +2966,7 @@ msgid "Export…"
 msgstr "Экспорт…"
 
 #: app/src/ui/conversation.rs:175 app/src/ui/conversation.rs:604
-#: app/src/ui/window.rs:3983
+#: app/src/ui/window.rs:4015
 msgid "Customize Toolbar…"
 msgstr "Настроить панель инструментов…"
 
@@ -3202,11 +3202,11 @@ msgstr "Скрывать для этого отправителя"
 msgid "Hide the Mailing List Notice for This Sender"
 msgstr "Скрыть уведомление о рассылке для этого отправителя"
 
-#: app/src/ui/conversation.rs:2395
+#: app/src/ui/conversation.rs:2376
 msgid "{color} (Ctrl+Alt+{number})"
 msgstr "{color} (Ctrl+Alt+{number})"
 
-#: app/src/ui/conversation.rs:2412 app/src/ui/window/message_menu.rs:88
+#: app/src/ui/conversation.rs:2393 app/src/ui/window/message_menu.rs:88
 msgid "Clear Flag"
 msgstr "Снять флажок"
 
@@ -3513,7 +3513,7 @@ msgstr ""
 msgid "Allow Hide My Email"
 msgstr "Разрешить «Скрыть e-mail»"
 
-#: app/src/ui/hide_my_email.rs:592 app/src/ui/window.rs:4209
+#: app/src/ui/hide_my_email.rs:592 app/src/ui/window.rs:4241
 msgid "Add an account first"
 msgstr "Сначала добавьте учётную запись"
 
@@ -4213,7 +4213,7 @@ msgstr ""
 "Уведомление перед каждым событием в сроки, заданные событием или его "
 "календарём"
 
-#: app/src/ui/preferences.rs:566 app/src/ui/window.rs:3950
+#: app/src/ui/preferences.rs:566 app/src/ui/window.rs:3982
 msgid "Show Declined Events"
 msgstr "Показывать отклонённые события"
 
@@ -4656,7 +4656,7 @@ msgstr "Эта учётная запись"
 #: app/src/ui/preferences/dialog.rs:27 app/src/ui/preferences/dialog.rs:33
 #: app/src/ui/preferences/dialog.rs:82 app/src/ui/preferences/dialog.rs:83
 #: app/src/ui/preferences/dialog.rs:354 app/src/ui/preferences/dialog.rs:356
-#: app/src/ui/window.rs:3990
+#: app/src/ui/window.rs:4022
 msgid "Preferences"
 msgstr "Настройки"
 
@@ -5157,7 +5157,7 @@ msgstr "Введите правильный адрес, которого ещё 
 msgid "Stop the message from going out"
 msgstr "Не дать сообщению уйти"
 
-#: app/src/ui/sidebar.rs:472 app/src/ui/thread_list.rs:846
+#: app/src/ui/sidebar.rs:472 app/src/ui/thread_list.rs:910
 msgid "Mail"
 msgstr "Почта"
 
@@ -5278,7 +5278,7 @@ msgstr "Автоответ…"
 msgid "Rules…"
 msgstr "Правила…"
 
-#: app/src/ui/sidebar.rs:3021 app/src/ui/window.rs:3976
+#: app/src/ui/sidebar.rs:3021 app/src/ui/window.rs:4008
 msgid "Hide My Email…"
 msgstr "Скрыть e-mail…"
 
@@ -5295,7 +5295,7 @@ msgstr ""
 msgid "Show or hide this account's mailboxes"
 msgstr "Показать или скрыть почтовые ящики этой учётной записи"
 
-#: app/src/ui/sidebar.rs:3110 app/src/ui/window.rs:3972
+#: app/src/ui/sidebar.rs:3110 app/src/ui/window.rs:4004
 msgid "Check for Mail"
 msgstr "Проверить почту"
 
@@ -5925,36 +5925,46 @@ msgstr "Если выключено, остаётся акцентный цве�
 msgid "Use the Theme's Accent"
 msgstr "Использовать акцент темы"
 
-#: app/src/ui/thread_list.rs:699
+#: app/src/ui/thread_list.rs:756
 msgid "No Mail"
 msgstr "Нет писем"
 
 #. The two search terms are Gmail's own and stay in English.
-#: app/src/ui/thread_list.rs:719
+#: app/src/ui/thread_list.rs:776
 msgid "Search mail, e.g. from:ann has:attachment"
 msgstr "Поиск писем, например from:ann has:attachment"
 
-#: app/src/ui/thread_list.rs:738
+#: app/src/ui/thread_list.rs:795
 msgid "All Inboxes"
 msgstr "Все входящие"
 
-#: app/src/ui/thread_list.rs:758 app/src/ui/thread_list.rs:783
+#: app/src/ui/thread_list.rs:815 app/src/ui/thread_list.rs:842
 msgid "Show Mailboxes"
 msgstr "Показать почтовые ящики"
 
-#: app/src/ui/thread_list.rs:768
+#: app/src/ui/thread_list.rs:825
 msgid "Search (/)"
 msgstr "Поиск (/)"
 
-#: app/src/ui/thread_list.rs:772 app/src/ui/thread_list.rs:784
+#: app/src/ui/thread_list.rs:829 app/src/ui/thread_list.rs:843
 msgid "Group by Topic"
 msgstr ""
 
+#: app/src/ui/thread_list.rs:830 app/src/ui/thread_list.rs:846
+#, fuzzy
+#| msgid "Choose Now"
+msgid "Choose How to Group"
+msgstr "Выбрать сейчас"
+
 #. The tooltips already say what these do; the spoken name takes
 #. the words and leaves the keys to a property of their own.
-#: app/src/ui/thread_list.rs:782
+#: app/src/ui/thread_list.rs:841
 msgid "Search mail"
 msgstr "Поиск писем"
+
+#: app/src/ui/thread_list.rs:847
+msgid "Draws mail of one topic together in the list"
+msgstr ""
 
 #: app/src/ui/thread_list/bundle_line.rs:278
 #, fuzzy
@@ -6337,80 +6347,80 @@ msgstr "Всё равно удалить"
 msgid "Could not remove {account}: {reason}"
 msgstr "Не удалось удалить {account}: {reason}"
 
-#: app/src/ui/window.rs:3966 app/src/ui/window.rs:4066
+#: app/src/ui/window.rs:3998 app/src/ui/window.rs:4098
 msgid "Assistant"
 msgstr "Ассистент"
 
-#: app/src/ui/window.rs:3974
+#: app/src/ui/window.rs:4006
 msgid "Add Account…"
 msgstr "Добавить учётную запись…"
 
-#: app/src/ui/window.rs:3975
+#: app/src/ui/window.rs:4007
 msgid "New Smart Mailbox…"
 msgstr "Новый умный ящик…"
 
-#: app/src/ui/window.rs:3987
+#: app/src/ui/window.rs:4019
 msgid "Customize Mailboxes…"
 msgstr "Настроить ящики…"
 
-#: app/src/ui/window.rs:3991 app/src/ui/window/shortcuts.rs:231
+#: app/src/ui/window.rs:4023 app/src/ui/window/shortcuts.rs:231
 msgid "Keyboard Shortcuts"
 msgstr "Сочетания клавиш"
 
-#: app/src/ui/window.rs:3993
+#: app/src/ui/window.rs:4025
 msgid "Donate"
 msgstr "Пожертвовать"
 
-#: app/src/ui/window.rs:3994
+#: app/src/ui/window.rs:4026
 msgid "Quit"
 msgstr "Выйти"
 
-#: app/src/ui/window.rs:4000 app/src/ui/window.rs:4002
+#: app/src/ui/window.rs:4032 app/src/ui/window.rs:4034
 msgid "Main Menu"
 msgstr "Главное меню"
 
-#: app/src/ui/window.rs:4078 app/src/ui/window.rs:4079
+#: app/src/ui/window.rs:4110 app/src/ui/window.rs:4111
 msgid "Dock"
 msgstr "Закрепить"
 
-#: app/src/ui/window.rs:4159
+#: app/src/ui/window.rs:4191
 msgid "Open a conversation first."
 msgstr "Сначала откройте переписку."
 
-#: app/src/ui/window.rs:4210
+#: app/src/ui/window.rs:4242
 msgid "Add a mail account first"
 msgstr "Сначала добавьте почтовую учётную запись"
 
-#: app/src/ui/window.rs:4652
+#: app/src/ui/window.rs:4687
 msgid "The message did not load, so there is nothing to reply to yet"
 msgstr "Сообщение не загрузилось, поэтому отвечать пока не на что"
 
 #. Translators: {account} is an email address.
-#: app/src/ui/window.rs:4764
+#: app/src/ui/window.rs:4799
 msgid "The calendar and contacts of {account} are connected."
 msgstr "Календарь и контакты для {account} подключены."
 
-#: app/src/ui/window.rs:4880
+#: app/src/ui/window.rs:4915
 msgid "Open a message from the person first"
 msgstr "Сначала откройте сообщение от этого человека"
 
-#: app/src/ui/window.rs:5091
+#: app/src/ui/window.rs:5126
 msgid "Penguin Mail shows the new language after a restart"
 msgstr "Penguin Mail покажет новый язык после перезапуска"
 
-#: app/src/ui/window.rs:5093 app/src/update/mod.rs:78
+#: app/src/ui/window.rs:5128 app/src/update/mod.rs:78
 msgid "Restart"
 msgstr "Перезапустить"
 
-#: app/src/ui/window.rs:5158
+#: app/src/ui/window.rs:5193
 msgid "Show Rules"
 msgstr "Показать правила"
 
-#: app/src/ui/window.rs:5184
+#: app/src/ui/window.rs:5219
 msgid "Messages That Will Not Download"
 msgstr "Сообщения, которые не загружаются"
 
-#: app/src/ui/window.rs:5186
+#: app/src/ui/window.rs:5221
 msgid ""
 "Penguin Mail could not download these from {address}'s server. It tries "
 "again at each check, except for a message too large to download."
@@ -16308,238 +16318,256 @@ msgstr "Найдено на {host}. Использовать?"
 msgid "{host} refused the login: {reason}"
 msgstr "{host} отклонил вход: {reason}"
 
-#: client/src/settings/mod.rs:345
+#: client/src/settings/mod.rs:348
 msgid "Local Server"
 msgstr "Локальный сервер"
 
-#: client/src/settings/mod.rs:346
+#: client/src/settings/mod.rs:349
 msgid "Anthropic API"
 msgstr "Anthropic API"
 
-#: client/src/settings/mod.rs:347
+#: client/src/settings/mod.rs:350
 msgid "Claude Subscription"
 msgstr "Подписка Claude"
 
-#: client/src/settings/mod.rs:351
+#: client/src/settings/mod.rs:354
 msgid "API Key"
 msgstr "Ключ API"
 
 #. The assistant's running label says "Unsubscribing" too, and
 #. means the act rather than the feature, which Portuguese
 #. words differently.
-#: client/src/settings/mod.rs:404
+#: client/src/settings/mod.rs:407
 msgctxt "ai feature"
 msgid "Unsubscribing"
 msgstr "Отписка"
 
-#: client/src/settings/mod.rs:411
+#: client/src/settings/mod.rs:414
 msgid "Answers questions and acts on your mail"
 msgstr "Отвечает на вопросы и работает с вашей почтой"
 
-#: client/src/settings/mod.rs:412
+#: client/src/settings/mod.rs:415
 msgid "Translates a message when you ask"
 msgstr "Переводит сообщение по вашему запросу"
 
-#: client/src/settings/mod.rs:414
+#: client/src/settings/mod.rs:417
 msgid "Reads a newsletter's unsubscribe page when the rules cannot"
 msgstr "Читает страницу отписки от рассылки, когда правила не справляются"
 
-#: client/src/settings/mod.rs:417
+#: client/src/settings/mod.rs:420
 msgid "Fills in a card for booking mail that has no details built in"
 msgstr ""
 "Заполняет карточку для писем о бронировании, в которых нет встроенных данных"
 
-#: client/src/settings/mod.rs:455
+#: client/src/settings/mod.rs:458
 msgid "Same as the Assistant"
 msgstr "Как у ассистента"
 
-#: client/src/settings/mod.rs:601
+#: client/src/settings/mod.rs:604
 msgid "Claude's own only"
 msgstr "Только собственный поиск Claude"
 
-#: client/src/settings/mod.rs:602
+#: client/src/settings/mod.rs:605
 msgid "Brave Search"
 msgstr "Brave Search"
 
-#: client/src/settings/mod.rs:603
+#: client/src/settings/mod.rs:606
 msgid "SearXNG"
 msgstr "SearXNG"
 
-#: client/src/settings/mod.rs:604
+#: client/src/settings/mod.rs:607
 msgid "Keenable"
 msgstr "Keenable"
 
-#: client/src/settings/mod.rs:851
+#: client/src/settings/mod.rs:855
 msgid "Rich text"
 msgstr "Форматированный текст"
 
-#: client/src/settings/mod.rs:852
+#: client/src/settings/mod.rs:856
 msgid "Markdown"
 msgstr "Markdown"
 
-#: client/src/settings/mod.rs:894
+#: client/src/settings/mod.rs:898
 msgid "12-hour (AM/PM)"
 msgstr "12-часовой (AM/PM)"
 
-#: client/src/settings/mod.rs:895
+#: client/src/settings/mod.rs:899
 msgid "24-hour"
 msgstr "24-часовой"
 
-#: client/src/settings/mod.rs:933
+#: client/src/settings/mod.rs:952
+#, fuzzy
+#| msgid "Filter Messages"
+msgid "Within 20 Messages"
+msgstr "Фильтр сообщений"
+
+#: client/src/settings/mod.rs:953
+#, fuzzy
+#| msgid "Week"
+msgid "By Week"
+msgstr "Неделя"
+
+#: client/src/settings/mod.rs:954
+#, fuzzy
+#| msgid "Month"
+msgid "By Month"
+msgstr "Месяц"
+
+#: client/src/settings/mod.rs:975
 msgid "When opened"
 msgstr "При открытии"
 
-#: client/src/settings/mod.rs:934
+#: client/src/settings/mod.rs:976
 msgid "After 2 seconds"
 msgstr "Через 2 секунды"
 
-#: client/src/settings/mod.rs:935
+#: client/src/settings/mod.rs:977
 msgid "Only when I choose"
 msgstr "Только по моему выбору"
 
-#: client/src/settings/mod.rs:951 client/src/settings/mod.rs:969
+#: client/src/settings/mod.rs:993 client/src/settings/mod.rs:1011
 msgid "Ask each time"
 msgstr "Спрашивать каждый раз"
 
-#: client/src/settings/mod.rs:952
+#: client/src/settings/mod.rs:994
 msgid "Always load"
 msgstr "Всегда загружать"
 
-#: client/src/settings/mod.rs:970
+#: client/src/settings/mod.rs:1012
 msgid "Never ask"
 msgstr "Никогда не спрашивать"
 
-#: client/src/settings/mod.rs:997
+#: client/src/settings/mod.rs:1039
 msgid "No Preview"
 msgstr "Без предпросмотра"
 
-#: client/src/settings/mod.rs:998
+#: client/src/settings/mod.rs:1040
 msgid "1 Line"
 msgstr "1 строка"
 
-#: client/src/settings/mod.rs:999
+#: client/src/settings/mod.rs:1041
 msgid "2 Lines"
 msgstr "2 строки"
 
-#: client/src/settings/mod.rs:1032
+#: client/src/settings/mod.rs:1074
 msgid "Comfortable"
 msgstr "Обычная"
 
-#: client/src/settings/mod.rs:1033
+#: client/src/settings/mod.rs:1075
 msgid "Compact"
 msgstr "Компактная"
 
-#: client/src/settings/mod.rs:1058
+#: client/src/settings/mod.rs:1100
 msgid "Beside the Message"
 msgstr "Рядом с письмом"
 
-#: client/src/settings/mod.rs:1059
+#: client/src/settings/mod.rs:1101
 msgid "Full Window Width"
 msgstr "Во всю ширину окна"
 
-#: client/src/settings/mod.rs:1086
+#: client/src/settings/mod.rs:1128
 msgid "Short (80 Characters)"
 msgstr "Короткий (80 символов)"
 
-#: client/src/settings/mod.rs:1087
+#: client/src/settings/mod.rs:1129
 msgid "Medium (140 Characters)"
 msgstr "Средний (140 символов)"
 
-#: client/src/settings/mod.rs:1088
+#: client/src/settings/mod.rs:1130
 msgid "Long (280 Characters)"
 msgstr "Длинный (280 символов)"
 
-#: client/src/settings/mod.rs:1106
+#: client/src/settings/mod.rs:1148
 msgid "With Unread Count"
 msgstr "Со счётчиком непрочитанных"
 
-#: client/src/settings/mod.rs:1107
+#: client/src/settings/mod.rs:1149
 msgid "Icon Only"
 msgstr "Только значок"
 
-#: client/src/settings/mod.rs:1108
+#: client/src/settings/mod.rs:1150
 msgid "Hidden"
 msgstr "Скрыт"
 
-#: client/src/settings/mod.rs:1142
+#: client/src/settings/mod.rs:1184
 msgid "Small"
 msgstr "Мелкий"
 
-#: client/src/settings/mod.rs:1144
+#: client/src/settings/mod.rs:1186
 msgid "Large"
 msgstr "Крупный"
 
-#: client/src/settings/mod.rs:1145
+#: client/src/settings/mod.rs:1187
 msgid "Larger"
 msgstr "Очень крупный"
 
-#: client/src/settings/mod.rs:1183
+#: client/src/settings/mod.rs:1225
 msgid "5 seconds"
 msgstr "5 секунд"
 
-#: client/src/settings/mod.rs:1184
+#: client/src/settings/mod.rs:1226
 msgid "10 seconds"
 msgstr "10 секунд"
 
-#: client/src/settings/mod.rs:1185
+#: client/src/settings/mod.rs:1227
 msgid "20 seconds"
 msgstr "20 секунд"
 
-#: client/src/settings/mod.rs:1186
+#: client/src/settings/mod.rs:1228
 msgid "30 seconds"
 msgstr "30 секунд"
 
-#: client/src/settings/mod.rs:1203
+#: client/src/settings/mod.rs:1245
 msgid "Follow system"
 msgstr "Как в системе"
 
-#: client/src/settings/mod.rs:1204
+#: client/src/settings/mod.rs:1246
 msgid "Light"
 msgstr "Светлая"
 
-#: client/src/settings/mod.rs:1205
+#: client/src/settings/mod.rs:1247
 msgid "Dark"
 msgstr "Тёмная"
 
-#: client/src/settings/mod.rs:1242
+#: client/src/settings/mod.rs:1284
 msgid "Every second"
 msgid_plural "Every {count} seconds"
 msgstr[0] "Каждую {count} секунду"
 msgstr[1] "Каждые {count} секунды"
 msgstr[2] "Каждые {count} секунд"
 
-#: client/src/settings/mod.rs:1250
+#: client/src/settings/mod.rs:1292
 msgid "Every minute"
 msgid_plural "Every {count} minutes"
 msgstr[0] "Каждую {count} минуту"
 msgstr[1] "Каждые {count} минуты"
 msgstr[2] "Каждые {count} минут"
 
-#: client/src/settings/mod.rs:1267
+#: client/src/settings/mod.rs:1309
 msgid "2 weeks"
 msgstr "2 недели"
 
-#: client/src/settings/mod.rs:1268
+#: client/src/settings/mod.rs:1310
 msgid "30 days"
 msgstr "30 дней"
 
-#: client/src/settings/mod.rs:1269
+#: client/src/settings/mod.rs:1311
 msgid "90 days"
 msgstr "90 дней"
 
-#: client/src/settings/mod.rs:1270
+#: client/src/settings/mod.rs:1312
 msgid "1 year"
 msgstr "1 год"
 
-#: client/src/settings/mod.rs:1271
+#: client/src/settings/mod.rs:1313
 msgid "2 years"
 msgstr "2 года"
 
-#: client/src/settings/mod.rs:1272
+#: client/src/settings/mod.rs:1314
 msgid "5 years"
 msgstr "5 лет"
 
-#: client/src/settings/mod.rs:1294
+#: client/src/settings/mod.rs:1336
 msgid ""
 "Every message stays on this computer. A large account takes a lot of disk "
 "space and memory, and its older mail downloads in the background."
@@ -16547,19 +16575,19 @@ msgstr ""
 "Все сообщения хранятся на этом компьютере. Большая учётная запись занимает "
 "много места на диске и памяти, а старая почта загружается в фоновом режиме."
 
-#: client/src/settings/mod.rs:1296
+#: client/src/settings/mod.rs:1338
 msgid "Everything in your inbox stays too, and older mail remains searchable"
 msgstr "Всё из папки «Входящие» тоже остаётся, а по старой почте можно искать"
 
-#: client/src/settings/mod.rs:1303
+#: client/src/settings/mod.rs:1345
 msgid "256 MB"
 msgstr "256 МБ"
 
-#: client/src/settings/mod.rs:1304
+#: client/src/settings/mod.rs:1346
 msgid "1 GB"
 msgstr "1 ГБ"
 
-#: client/src/settings/mod.rs:1305
+#: client/src/settings/mod.rs:1347
 msgid "4 GB"
 msgstr "4 ГБ"
 
@@ -19115,26 +19143,6 @@ msgstr "Переместить в {folder}"
 #~ "«Дополнительные настройки», а затем «Перейти на страницу Penguin Mail "
 #~ "(небезопасно)»."
 
-#, fuzzy
-#~| msgid "Choose Now"
-#~ msgid "Choose How to Group"
-#~ msgstr "Выбрать сейчас"
-
-#, fuzzy
-#~| msgid "Filter Messages"
-#~ msgid "Within 20 Messages"
-#~ msgstr "Фильтр сообщений"
-
-#, fuzzy
-#~| msgid "Week"
-#~ msgid "By Week"
-#~ msgstr "Неделя"
-
-#, fuzzy
-#~| msgid "Month"
-#~ msgid "By Month"
-#~ msgstr "Месяц"
-
 #~ msgid "Could not print the week: {reason}"
 #~ msgstr "Не удалось напечатать неделю: {reason}"
 
@@ -19279,6 +19287,9 @@ msgstr "Переместить в {folder}"
 
 #~ msgid "Bodies of mail you have read, kept for opening offline"
 #~ msgstr "Тексты прочитанных писем, сохранённые для просмотра без сети"
+
+#~ msgid "Choose Now"
+#~ msgstr "Выбрать сейчас"
 
 #~ msgid "Choose how this account signs in to get new mail"
 #~ msgstr ""
@@ -19511,6 +19522,3 @@ msgstr "Переместить в {folder}"
 #, fuzzy
 #~ msgid "Looking…"
 #~ msgstr "Поиск…"
-
-#~ msgid "Choose Now"
-#~ msgstr "Выбрать сейчас"

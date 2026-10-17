@@ -272,7 +272,7 @@ msgstr "更新を確認"
 msgid "Icon sets and their licenses"
 msgstr "アイコンセットとそのライセンス"
 
-#: app/src/ui/about.rs:287 app/src/ui/window.rs:3992
+#: app/src/ui/about.rs:287 app/src/ui/window.rs:4024
 msgid "About Penguin Mail"
 msgstr "Penguin Mail について"
 
@@ -708,13 +708,13 @@ msgstr ""
 msgid "Choose a Model"
 msgstr "モデルを選択"
 
-#: app/src/ui/assistant.rs:117 app/src/ui/window.rs:4113
-#: app/src/ui/window.rs:4114
+#: app/src/ui/assistant.rs:117 app/src/ui/window.rs:4145
+#: app/src/ui/window.rs:4146
 msgid "Detach"
 msgstr "切り離す"
 
 #: app/src/ui/assistant.rs:118 app/src/ui/key_import.rs:184
-#: app/src/ui/key_import.rs:188 app/src/ui/window.rs:5209
+#: app/src/ui/key_import.rs:188 app/src/ui/window.rs:5244
 #: app/src/ui/window/cards.rs:375
 msgid "Close"
 msgstr "閉じる"
@@ -1659,8 +1659,8 @@ msgstr "一致するタイムゾーンはありません。"
 
 #: app/src/ui/calendar/editor.rs:2093 app/src/ui/composer/mod.rs:500
 #: app/src/ui/rules/run.rs:70 app/src/ui/tasks/mod.rs:160
-#: app/src/ui/tasks/mod.rs:164 app/src/ui/thread_list.rs:819
-#: app/src/ui/thread_list.rs:825 app/src/ui/thread_list.rs:2644
+#: app/src/ui/tasks/mod.rs:164 app/src/ui/thread_list.rs:883
+#: app/src/ui/thread_list.rs:889 app/src/ui/thread_list.rs:2733
 msgid "More"
 msgstr "その他"
 
@@ -1821,7 +1821,7 @@ msgstr "%a"
 #: app/src/ui/calendar/mod.rs:2408 app/src/ui/composer/mod.rs:1708
 #: app/src/ui/rules/run.rs:280 app/src/ui/theme_gallery.rs:465
 #: app/src/ui/undo_lane.rs:31 app/src/ui/undo_lane.rs:69
-#: app/src/ui/window.rs:4490 app/src/ui/window/cards.rs:132
+#: app/src/ui/window.rs:4525 app/src/ui/window/cards.rs:132
 #: app/src/ui/window/in_flight.rs:80 app/src/ui/window/scheduled.rs:99
 msgid "Undo"
 msgstr "元に戻す"
@@ -2041,7 +2041,7 @@ msgstr "リマインダーをミュート"
 msgid "Original Color"
 msgstr "元の色"
 
-#: app/src/ui/calendar/sidebar.rs:1273 app/src/ui/window.rs:3946
+#: app/src/ui/calendar/sidebar.rs:1273 app/src/ui/window.rs:3978
 msgid "Refresh"
 msgstr "更新"
 
@@ -2242,7 +2242,7 @@ msgstr "開封通知を要求"
 #: app/src/ui/composer/mod.rs:455 app/src/ui/composer/mod.rs:817
 #: app/src/ui/composer/mod.rs:1887 app/src/ui/contact_card.rs:167
 #: app/src/ui/contacts/person.rs:300 app/src/ui/contacts/person.rs:305
-#: app/src/ui/contacts/person.rs:308 app/src/ui/thread_list.rs:1015
+#: app/src/ui/contacts/person.rs:308 app/src/ui/thread_list.rs:1079
 msgid "New Message"
 msgstr "新規メッセージ"
 
@@ -2724,7 +2724,7 @@ msgstr "連絡先を保存できませんでした: {reason}"
 #: app/src/ui/contacts_prefs.rs:253 app/src/ui/contacts_prefs.rs:261
 #: app/src/ui/contacts_prefs.rs:266 app/src/ui/contacts_prefs.rs:275
 #: app/src/ui/preferences/google_route.rs:233 app/src/ui/sidebar.rs:488
-#: app/src/ui/sidebar.rs:1002 app/src/ui/window.rs:3973
+#: app/src/ui/sidebar.rs:1002 app/src/ui/window.rs:4005
 msgid "Contacts"
 msgstr "連絡先"
 
@@ -2782,7 +2782,7 @@ msgstr "写真を表示"
 msgid "Every conversation with this person"
 msgstr "この人とのすべての会話"
 
-#: app/src/ui/contacts/person.rs:301 app/src/ui/thread_list.rs:763
+#: app/src/ui/contacts/person.rs:301 app/src/ui/thread_list.rs:820
 msgid "New Message (C)"
 msgstr "新規メッセージ（C）"
 
@@ -2913,7 +2913,7 @@ msgstr "転送"
 
 #: app/src/ui/conversation.rs:170 app/src/ui/conversation.rs:468
 #: app/src/ui/conversation.rs:592 app/src/ui/toolbar/customize.rs:27
-#: app/src/ui/window.rs:3955
+#: app/src/ui/window.rs:3987
 msgid "Print…"
 msgstr "印刷…"
 
@@ -2927,7 +2927,7 @@ msgid "Export…"
 msgstr "エクスポート…"
 
 #: app/src/ui/conversation.rs:175 app/src/ui/conversation.rs:604
-#: app/src/ui/window.rs:3983
+#: app/src/ui/window.rs:4015
 msgid "Customize Toolbar…"
 msgstr "ツールバーをカスタマイズ…"
 
@@ -3164,11 +3164,11 @@ msgstr "この送信者では非表示にする"
 msgid "Hide the Mailing List Notice for This Sender"
 msgstr "この送信者のメーリングリストの通知を非表示にする"
 
-#: app/src/ui/conversation.rs:2395
+#: app/src/ui/conversation.rs:2376
 msgid "{color} (Ctrl+Alt+{number})"
 msgstr "{color}（Ctrl+Alt+{number}）"
 
-#: app/src/ui/conversation.rs:2412 app/src/ui/window/message_menu.rs:88
+#: app/src/ui/conversation.rs:2393 app/src/ui/window/message_menu.rs:88
 msgid "Clear Flag"
 msgstr "フラグを解除"
 
@@ -3472,7 +3472,7 @@ msgstr ""
 msgid "Allow Hide My Email"
 msgstr "メールアドレスの非公開を許可"
 
-#: app/src/ui/hide_my_email.rs:592 app/src/ui/window.rs:4209
+#: app/src/ui/hide_my_email.rs:592 app/src/ui/window.rs:4241
 msgid "Add an account first"
 msgstr "先にアカウントを追加してください"
 
@@ -4157,7 +4157,7 @@ msgid ""
 "A notification before each event, at the times the event or its calendar sets"
 msgstr "予定またはカレンダーで設定した時刻に、開始前の通知を表示します"
 
-#: app/src/ui/preferences.rs:566 app/src/ui/window.rs:3950
+#: app/src/ui/preferences.rs:566 app/src/ui/window.rs:3982
 msgid "Show Declined Events"
 msgstr "辞退した予定を表示"
 
@@ -4590,7 +4590,7 @@ msgstr "このアカウント"
 #: app/src/ui/preferences/dialog.rs:27 app/src/ui/preferences/dialog.rs:33
 #: app/src/ui/preferences/dialog.rs:82 app/src/ui/preferences/dialog.rs:83
 #: app/src/ui/preferences/dialog.rs:354 app/src/ui/preferences/dialog.rs:356
-#: app/src/ui/window.rs:3990
+#: app/src/ui/window.rs:4022
 msgid "Preferences"
 msgstr "設定"
 
@@ -5088,7 +5088,7 @@ msgstr "まだ登録していない有効なアドレスを入力してくださ
 msgid "Stop the message from going out"
 msgstr "メッセージの送信を中止"
 
-#: app/src/ui/sidebar.rs:472 app/src/ui/thread_list.rs:846
+#: app/src/ui/sidebar.rs:472 app/src/ui/thread_list.rs:910
 msgid "Mail"
 msgstr "メール"
 
@@ -5203,7 +5203,7 @@ msgstr "自動返信…"
 msgid "Rules…"
 msgstr "ルール…"
 
-#: app/src/ui/sidebar.rs:3021 app/src/ui/window.rs:3976
+#: app/src/ui/sidebar.rs:3021 app/src/ui/window.rs:4008
 msgid "Hide My Email…"
 msgstr "メールアドレスを非公開…"
 
@@ -5219,7 +5219,7 @@ msgstr "このコンピューター上。このアカウントのメールボッ
 msgid "Show or hide this account's mailboxes"
 msgstr "このアカウントのメールボックスを表示／非表示"
 
-#: app/src/ui/sidebar.rs:3110 app/src/ui/window.rs:3972
+#: app/src/ui/sidebar.rs:3110 app/src/ui/window.rs:4004
 msgid "Check for Mail"
 msgstr "メールを確認"
 
@@ -5846,36 +5846,46 @@ msgstr "オフにすると、デスクトップまたは季節のアクセント
 msgid "Use the Theme's Accent"
 msgstr "テーマのアクセントを使う"
 
-#: app/src/ui/thread_list.rs:699
+#: app/src/ui/thread_list.rs:756
 msgid "No Mail"
 msgstr "メールがありません"
 
 #. The two search terms are Gmail's own and stay in English.
-#: app/src/ui/thread_list.rs:719
+#: app/src/ui/thread_list.rs:776
 msgid "Search mail, e.g. from:ann has:attachment"
 msgstr "メールを検索、例: from:ann has:attachment"
 
-#: app/src/ui/thread_list.rs:738
+#: app/src/ui/thread_list.rs:795
 msgid "All Inboxes"
 msgstr "すべての受信トレイ"
 
-#: app/src/ui/thread_list.rs:758 app/src/ui/thread_list.rs:783
+#: app/src/ui/thread_list.rs:815 app/src/ui/thread_list.rs:842
 msgid "Show Mailboxes"
 msgstr "メールボックスを表示"
 
-#: app/src/ui/thread_list.rs:768
+#: app/src/ui/thread_list.rs:825
 msgid "Search (/)"
 msgstr "検索（/）"
 
-#: app/src/ui/thread_list.rs:772 app/src/ui/thread_list.rs:784
+#: app/src/ui/thread_list.rs:829 app/src/ui/thread_list.rs:843
 msgid "Group by Topic"
 msgstr ""
 
+#: app/src/ui/thread_list.rs:830 app/src/ui/thread_list.rs:846
+#, fuzzy
+#| msgid "Choose Now"
+msgid "Choose How to Group"
+msgstr "今すぐ選ぶ"
+
 #. The tooltips already say what these do; the spoken name takes
 #. the words and leaves the keys to a property of their own.
-#: app/src/ui/thread_list.rs:782
+#: app/src/ui/thread_list.rs:841
 msgid "Search mail"
 msgstr "メールを検索"
+
+#: app/src/ui/thread_list.rs:847
+msgid "Draws mail of one topic together in the list"
+msgstr ""
 
 #: app/src/ui/thread_list/bundle_line.rs:278
 #, fuzzy
@@ -6240,80 +6250,80 @@ msgstr "確認せずに削除"
 msgid "Could not remove {account}: {reason}"
 msgstr "{account}を削除できませんでした: {reason}"
 
-#: app/src/ui/window.rs:3966 app/src/ui/window.rs:4066
+#: app/src/ui/window.rs:3998 app/src/ui/window.rs:4098
 msgid "Assistant"
 msgstr "アシスタント"
 
-#: app/src/ui/window.rs:3974
+#: app/src/ui/window.rs:4006
 msgid "Add Account…"
 msgstr "アカウントを追加…"
 
-#: app/src/ui/window.rs:3975
+#: app/src/ui/window.rs:4007
 msgid "New Smart Mailbox…"
 msgstr "新しいスマートメールボックス…"
 
-#: app/src/ui/window.rs:3987
+#: app/src/ui/window.rs:4019
 msgid "Customize Mailboxes…"
 msgstr "メールボックスをカスタマイズ…"
 
-#: app/src/ui/window.rs:3991 app/src/ui/window/shortcuts.rs:231
+#: app/src/ui/window.rs:4023 app/src/ui/window/shortcuts.rs:231
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
-#: app/src/ui/window.rs:3993
+#: app/src/ui/window.rs:4025
 msgid "Donate"
 msgstr "寄付"
 
-#: app/src/ui/window.rs:3994
+#: app/src/ui/window.rs:4026
 msgid "Quit"
 msgstr "終了"
 
-#: app/src/ui/window.rs:4000 app/src/ui/window.rs:4002
+#: app/src/ui/window.rs:4032 app/src/ui/window.rs:4034
 msgid "Main Menu"
 msgstr "メインメニュー"
 
-#: app/src/ui/window.rs:4078 app/src/ui/window.rs:4079
+#: app/src/ui/window.rs:4110 app/src/ui/window.rs:4111
 msgid "Dock"
 msgstr "Dock"
 
-#: app/src/ui/window.rs:4159
+#: app/src/ui/window.rs:4191
 msgid "Open a conversation first."
 msgstr "先に会話を開いてください。"
 
-#: app/src/ui/window.rs:4210
+#: app/src/ui/window.rs:4242
 msgid "Add a mail account first"
 msgstr "先にメールアカウントを追加してください"
 
-#: app/src/ui/window.rs:4652
+#: app/src/ui/window.rs:4687
 msgid "The message did not load, so there is nothing to reply to yet"
 msgstr "メッセージを読み込めなかったため、まだ返信する相手がありません"
 
 #. Translators: {account} is an email address.
-#: app/src/ui/window.rs:4764
+#: app/src/ui/window.rs:4799
 msgid "The calendar and contacts of {account} are connected."
 msgstr "{account} のカレンダーと連絡先を接続しました。"
 
-#: app/src/ui/window.rs:4880
+#: app/src/ui/window.rs:4915
 msgid "Open a message from the person first"
 msgstr "先にその人からのメッセージを開いてください"
 
-#: app/src/ui/window.rs:5091
+#: app/src/ui/window.rs:5126
 msgid "Penguin Mail shows the new language after a restart"
 msgstr "再起動後に新しい言語で表示します"
 
-#: app/src/ui/window.rs:5093 app/src/update/mod.rs:78
+#: app/src/ui/window.rs:5128 app/src/update/mod.rs:78
 msgid "Restart"
 msgstr "再起動"
 
-#: app/src/ui/window.rs:5158
+#: app/src/ui/window.rs:5193
 msgid "Show Rules"
 msgstr "ルールを表示"
 
-#: app/src/ui/window.rs:5184
+#: app/src/ui/window.rs:5219
 msgid "Messages That Will Not Download"
 msgstr "ダウンロードできないメッセージ"
 
-#: app/src/ui/window.rs:5186
+#: app/src/ui/window.rs:5221
 msgid ""
 "Penguin Mail could not download these from {address}'s server. It tries "
 "again at each check, except for a message too large to download."
@@ -15809,233 +15819,251 @@ msgstr "{host} で見つかりました。使いますか？"
 msgid "{host} refused the login: {reason}"
 msgstr "{host} がログインを拒否しました: {reason}"
 
-#: client/src/settings/mod.rs:345
+#: client/src/settings/mod.rs:348
 msgid "Local Server"
 msgstr "ローカルサーバー"
 
-#: client/src/settings/mod.rs:346
+#: client/src/settings/mod.rs:349
 msgid "Anthropic API"
 msgstr "Anthropic API"
 
-#: client/src/settings/mod.rs:347
+#: client/src/settings/mod.rs:350
 msgid "Claude Subscription"
 msgstr "Claude サブスクリプション"
 
-#: client/src/settings/mod.rs:351
+#: client/src/settings/mod.rs:354
 msgid "API Key"
 msgstr "API キー"
 
 #. The assistant's running label says "Unsubscribing" too, and
 #. means the act rather than the feature, which Portuguese
 #. words differently.
-#: client/src/settings/mod.rs:404
+#: client/src/settings/mod.rs:407
 msgctxt "ai feature"
 msgid "Unsubscribing"
 msgstr "配信停止"
 
-#: client/src/settings/mod.rs:411
+#: client/src/settings/mod.rs:414
 msgid "Answers questions and acts on your mail"
 msgstr "メールに関する質問に答え、操作します"
 
-#: client/src/settings/mod.rs:412
+#: client/src/settings/mod.rs:415
 msgid "Translates a message when you ask"
 msgstr "要求に応じてメッセージを翻訳します"
 
-#: client/src/settings/mod.rs:414
+#: client/src/settings/mod.rs:417
 msgid "Reads a newsletter's unsubscribe page when the rules cannot"
 msgstr "ルールで処理できないニュースレターの配信停止ページを読み取ります"
 
-#: client/src/settings/mod.rs:417
+#: client/src/settings/mod.rs:420
 msgid "Fills in a card for booking mail that has no details built in"
 msgstr "予約情報が埋め込まれていない予約メールのカードを作成します"
 
-#: client/src/settings/mod.rs:455
+#: client/src/settings/mod.rs:458
 msgid "Same as the Assistant"
 msgstr "アシスタントと同じ"
 
-#: client/src/settings/mod.rs:601
+#: client/src/settings/mod.rs:604
 msgid "Claude's own only"
 msgstr "Claude 内蔵のみ"
 
-#: client/src/settings/mod.rs:602
+#: client/src/settings/mod.rs:605
 msgid "Brave Search"
 msgstr "Brave Search"
 
-#: client/src/settings/mod.rs:603
+#: client/src/settings/mod.rs:606
 msgid "SearXNG"
 msgstr "SearXNG"
 
-#: client/src/settings/mod.rs:604
+#: client/src/settings/mod.rs:607
 msgid "Keenable"
 msgstr "Keenable"
 
-#: client/src/settings/mod.rs:851
+#: client/src/settings/mod.rs:855
 msgid "Rich text"
 msgstr "リッチテキスト"
 
-#: client/src/settings/mod.rs:852
+#: client/src/settings/mod.rs:856
 msgid "Markdown"
 msgstr "Markdown"
 
-#: client/src/settings/mod.rs:894
+#: client/src/settings/mod.rs:898
 msgid "12-hour (AM/PM)"
 msgstr "12時間制（AM/PM）"
 
-#: client/src/settings/mod.rs:895
+#: client/src/settings/mod.rs:899
 msgid "24-hour"
 msgstr "24時間制"
 
-#: client/src/settings/mod.rs:933
+#: client/src/settings/mod.rs:952
+#, fuzzy
+#| msgid "Filter Messages"
+msgid "Within 20 Messages"
+msgstr "メッセージを絞り込む"
+
+#: client/src/settings/mod.rs:953
+#, fuzzy
+#| msgid "Week"
+msgid "By Week"
+msgstr "週"
+
+#: client/src/settings/mod.rs:954
+#, fuzzy
+#| msgid "Month"
+msgid "By Month"
+msgstr "月"
+
+#: client/src/settings/mod.rs:975
 msgid "When opened"
 msgstr "開いたとき"
 
-#: client/src/settings/mod.rs:934
+#: client/src/settings/mod.rs:976
 msgid "After 2 seconds"
 msgstr "2 秒後"
 
-#: client/src/settings/mod.rs:935
+#: client/src/settings/mod.rs:977
 msgid "Only when I choose"
 msgstr "自分で選んだときのみ"
 
-#: client/src/settings/mod.rs:951 client/src/settings/mod.rs:969
+#: client/src/settings/mod.rs:993 client/src/settings/mod.rs:1011
 msgid "Ask each time"
 msgstr "毎回確認"
 
-#: client/src/settings/mod.rs:952
+#: client/src/settings/mod.rs:994
 msgid "Always load"
 msgstr "常に読み込む"
 
-#: client/src/settings/mod.rs:970
+#: client/src/settings/mod.rs:1012
 msgid "Never ask"
 msgstr "確認しない"
 
-#: client/src/settings/mod.rs:997
+#: client/src/settings/mod.rs:1039
 msgid "No Preview"
 msgstr "プレビューなし"
 
-#: client/src/settings/mod.rs:998
+#: client/src/settings/mod.rs:1040
 msgid "1 Line"
 msgstr "1 行"
 
-#: client/src/settings/mod.rs:999
+#: client/src/settings/mod.rs:1041
 msgid "2 Lines"
 msgstr "2 行"
 
-#: client/src/settings/mod.rs:1032
+#: client/src/settings/mod.rs:1074
 msgid "Comfortable"
 msgstr "標準"
 
-#: client/src/settings/mod.rs:1033
+#: client/src/settings/mod.rs:1075
 msgid "Compact"
 msgstr "コンパクト"
 
-#: client/src/settings/mod.rs:1058
+#: client/src/settings/mod.rs:1100
 msgid "Beside the Message"
 msgstr "メッセージの横"
 
-#: client/src/settings/mod.rs:1059
+#: client/src/settings/mod.rs:1101
 msgid "Full Window Width"
 msgstr "ウィンドウ全体"
 
-#: client/src/settings/mod.rs:1086
+#: client/src/settings/mod.rs:1128
 msgid "Short (80 Characters)"
 msgstr "短い（80文字）"
 
-#: client/src/settings/mod.rs:1087
+#: client/src/settings/mod.rs:1129
 msgid "Medium (140 Characters)"
 msgstr "中くらい（140文字）"
 
-#: client/src/settings/mod.rs:1088
+#: client/src/settings/mod.rs:1130
 msgid "Long (280 Characters)"
 msgstr "長い（280文字）"
 
-#: client/src/settings/mod.rs:1106
+#: client/src/settings/mod.rs:1148
 msgid "With Unread Count"
 msgstr "未読数つき"
 
-#: client/src/settings/mod.rs:1107
+#: client/src/settings/mod.rs:1149
 msgid "Icon Only"
 msgstr "アイコンのみ"
 
-#: client/src/settings/mod.rs:1108
+#: client/src/settings/mod.rs:1150
 msgid "Hidden"
 msgstr "非表示"
 
-#: client/src/settings/mod.rs:1142
+#: client/src/settings/mod.rs:1184
 msgid "Small"
 msgstr "小"
 
-#: client/src/settings/mod.rs:1144
+#: client/src/settings/mod.rs:1186
 msgid "Large"
 msgstr "大"
 
-#: client/src/settings/mod.rs:1145
+#: client/src/settings/mod.rs:1187
 msgid "Larger"
 msgstr "特大"
 
-#: client/src/settings/mod.rs:1183
+#: client/src/settings/mod.rs:1225
 msgid "5 seconds"
 msgstr "5 秒"
 
-#: client/src/settings/mod.rs:1184
+#: client/src/settings/mod.rs:1226
 msgid "10 seconds"
 msgstr "10 秒"
 
-#: client/src/settings/mod.rs:1185
+#: client/src/settings/mod.rs:1227
 msgid "20 seconds"
 msgstr "20 秒"
 
-#: client/src/settings/mod.rs:1186
+#: client/src/settings/mod.rs:1228
 msgid "30 seconds"
 msgstr "30 秒"
 
-#: client/src/settings/mod.rs:1203
+#: client/src/settings/mod.rs:1245
 msgid "Follow system"
 msgstr "システムに従う"
 
-#: client/src/settings/mod.rs:1204
+#: client/src/settings/mod.rs:1246
 msgid "Light"
 msgstr "ライト"
 
-#: client/src/settings/mod.rs:1205
+#: client/src/settings/mod.rs:1247
 msgid "Dark"
 msgstr "ダーク"
 
-#: client/src/settings/mod.rs:1242
+#: client/src/settings/mod.rs:1284
 msgid "Every second"
 msgid_plural "Every {count} seconds"
 msgstr[0] "{count} 秒ごと"
 
-#: client/src/settings/mod.rs:1250
+#: client/src/settings/mod.rs:1292
 msgid "Every minute"
 msgid_plural "Every {count} minutes"
 msgstr[0] "{count} 分ごと"
 
-#: client/src/settings/mod.rs:1267
+#: client/src/settings/mod.rs:1309
 msgid "2 weeks"
 msgstr "2 週間"
 
-#: client/src/settings/mod.rs:1268
+#: client/src/settings/mod.rs:1310
 msgid "30 days"
 msgstr "30 日"
 
-#: client/src/settings/mod.rs:1269
+#: client/src/settings/mod.rs:1311
 msgid "90 days"
 msgstr "90 日"
 
-#: client/src/settings/mod.rs:1270
+#: client/src/settings/mod.rs:1312
 msgid "1 year"
 msgstr "1 年"
 
-#: client/src/settings/mod.rs:1271
+#: client/src/settings/mod.rs:1313
 msgid "2 years"
 msgstr "2 年"
 
-#: client/src/settings/mod.rs:1272
+#: client/src/settings/mod.rs:1314
 msgid "5 years"
 msgstr "5 年"
 
-#: client/src/settings/mod.rs:1294
+#: client/src/settings/mod.rs:1336
 msgid ""
 "Every message stays on this computer. A large account takes a lot of disk "
 "space and memory, and its older mail downloads in the background."
@@ -16044,19 +16072,19 @@ msgstr ""
 "のディスク容量とメモリーを使い、古いメールはバックグラウンドでダウンロードし"
 "ます。"
 
-#: client/src/settings/mod.rs:1296
+#: client/src/settings/mod.rs:1338
 msgid "Everything in your inbox stays too, and older mail remains searchable"
 msgstr "受信トレイのメールもすべて保存し、古いメールも検索できます"
 
-#: client/src/settings/mod.rs:1303
+#: client/src/settings/mod.rs:1345
 msgid "256 MB"
 msgstr "256 MB"
 
-#: client/src/settings/mod.rs:1304
+#: client/src/settings/mod.rs:1346
 msgid "1 GB"
 msgstr "1 GB"
 
-#: client/src/settings/mod.rs:1305
+#: client/src/settings/mod.rs:1347
 msgid "4 GB"
 msgstr "4 GB"
 
@@ -18561,26 +18589,6 @@ msgstr "{folder}に移動"
 #~ "ります。その場合は「詳細」をクリックし、「Penguin Mail（安全ではないペー"
 #~ "ジ）に移動」をクリックしてください。"
 
-#, fuzzy
-#~| msgid "Choose Now"
-#~ msgid "Choose How to Group"
-#~ msgstr "今すぐ選ぶ"
-
-#, fuzzy
-#~| msgid "Filter Messages"
-#~ msgid "Within 20 Messages"
-#~ msgstr "メッセージを絞り込む"
-
-#, fuzzy
-#~| msgid "Week"
-#~ msgid "By Week"
-#~ msgstr "週"
-
-#, fuzzy
-#~| msgid "Month"
-#~ msgid "By Month"
-#~ msgstr "月"
-
 #~ msgid "Could not print the week: {reason}"
 #~ msgstr "週を印刷できませんでした: {reason}"
 
@@ -18724,6 +18732,9 @@ msgstr "{folder}に移動"
 
 #~ msgid "Bodies of mail you have read, kept for opening offline"
 #~ msgstr "読んだメールの本文を保存し、オフラインで開けるようにします"
+
+#~ msgid "Choose Now"
+#~ msgstr "今すぐ選ぶ"
 
 #~ msgid "Choose how this account signs in to get new mail"
 #~ msgstr ""
@@ -18944,6 +18955,3 @@ msgstr "{folder}に移動"
 #, fuzzy
 #~ msgid "Looking…"
 #~ msgstr "検索中…"
-
-#~ msgid "Choose Now"
-#~ msgstr "今すぐ選ぶ"
