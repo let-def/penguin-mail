@@ -51,6 +51,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 
 ### Fixed
 
+- Mail syncs again soon after the computer wakes from sleep, instead of staying stuck on a connection the server dropped.
 - A picture inside a message shows when the message refers to it as `CID:` in capital letters; it stayed blank before.
 - On a desktop other than GNOME, such as KDE Plasma, the calendar's Automatic clock follows your region's 12-hour or 24-hour format instead of always showing 24-hour.
 - When the message list is scrolled to the top and new mail arrives, the list stays at the top so the new mail shows. A list you scrolled down stays where it is.
