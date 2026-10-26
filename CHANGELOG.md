@@ -5,6 +5,10 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 
 ## Unreleased
 
+### Fixed
+
+- Mail syncs again soon after the computer wakes from sleep, instead of staying stuck on a connection the server dropped.
+
 ## 1.1.1 (2026-12-04)
 
 ### New
