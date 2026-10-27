@@ -7,6 +7,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 
 ### Fixed
 
+- A conversation found by search that does not load says why and tries again by itself, or at once when you click it again in the list. Once it loads, its newest message is open.
 - Mail syncs again soon after the computer wakes from sleep, instead of staying stuck on a connection the server dropped.
 
 ## 1.1.1 (2026-12-04)
