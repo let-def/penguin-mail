@@ -37,6 +37,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 - Mail accounts reconnect at once after the computer wakes from sleep or the network changes, instead of staying offline for about ten minutes. Check for Mail and pull to refresh also reconnect an account that shows as offline.
 - Quoted history in German, French, Italian and Dutch replies written in Outlook folds away like it does in English.
 - A meeting invitation you sent yourself no longer asks you to answer it in the conversation.
+- A conversation found by search that does not load says why and tries again by itself, or at once when you click it again in the list. Once it loads, its newest message is open.
 - Mail syncs again soon after the computer wakes from sleep, instead of staying stuck on a connection the server dropped.
 
 ## 1.1.1 (2026-12-04)
