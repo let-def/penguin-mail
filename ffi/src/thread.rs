@@ -879,6 +879,11 @@ impl View {
         missing
     }
 
+    pub(crate) fn load_failed(&self, reason: Option<String>) {
+        self.change(|open| open.take_load_failure(reason));
+        self.render();
+    }
+
     pub(crate) fn replace_messages(&self, fresh: Vec<MessageMeta>) -> bool {
         let changed = self.change(|open| open.replace_messages(fresh));
         if changed == Some(false) {

@@ -157,6 +157,15 @@ pub trait Desk: Screen {
     fn viewed(&self) -> bool;
 }
 
+/// How long an opening waits before it asks again for a thread that did
+/// not load, after `failures` failures in a row: fifteen seconds, then
+/// twice as long each time, up to five minutes. A server that is busy or
+/// out of reach gets room, and the reader still sees the thread soon
+/// after it comes back.
+fn retry_wait(failures: u32) -> u32 {
+    15u32.saturating_mul(1 << failures.min(5)).min(300)
+}
+
 /// What the run asks of the store, Gmail and the view. A test answers with
 /// what it likes and records the rest.
 /// The message that carries the cards of an open thread, with the cards.
@@ -310,6 +319,9 @@ pub trait Effects {
     /// The messages as the store has them; gives back the ids whose
     /// bodies are still missing.
     fn messages_arrived(&self, fresh: Vec<MessageMeta>) -> Vec<String>;
+    /// Remembers why the thread did not load, or with `None` clears it.
+    /// An empty thread stays on its loading line while it retries.
+    fn load_failed(&self, reason: Option<String>);
     /// Replaces the messages; answers whether the ids changed.
     fn replace_messages(&self, fresh: Vec<MessageMeta>) -> bool;
     fn bodies_arrived(&self, fetched: Fetched);
@@ -599,7 +611,7 @@ impl ThreadRun {
         self.mark_read_on_display(&wanted, &mut marked);
         futures::join!(
             self.follow(&wanted, Event::Shown),
-            self.complete(&wanted, marked)
+            self.complete(&wanted, marked, Some(ticket))
         );
     }
 
@@ -641,7 +653,7 @@ impl ThreadRun {
             return;
         }
         match wanted.on_screen(|effects| effects.replace_messages(fresh)) {
-            Some(true) => self.complete(&wanted, HashSet::new()).await,
+            Some(true) => self.complete(&wanted, HashSet::new(), None).await,
             Some(false) => {
                 wanted.on_screen(|effects| effects.render_buttons());
             }
@@ -769,6 +781,41 @@ impl ThreadRun {
         }
     }
 
+    /// Asks for the whole thread to be stored. A thread the store holds
+    /// none of has nothing to show until the server answers, so when that
+    /// fails the page keeps its loading line and the opening tries again,
+    /// waiting longer each time, for as long as the reader stays on it and
+    /// opens it no second time. A newer opening, from the row clicked again,
+    /// starts its own tries at once. `None` once the reader has moved on.
+    async fn ensure(&self, wanted: &Want<'_>, ticket: Option<u64>) -> Option<()> {
+        let target = wanted.target().clone();
+        let mut failures = 0u32;
+        loop {
+            let ensured = wanted
+                .wait(|effects| effects.ensure_thread(target.account_id, target.thread_id.clone()))
+                .await?;
+            let Err(err) = ensured else {
+                return Some(());
+            };
+            let empty = self.thread(|open| open.messages.is_empty()) == Some(true);
+            let Some(ticket) = ticket.filter(|_| empty) else {
+                tracing::info!(error = %err, "showing the stored copy of the thread");
+                return Some(());
+            };
+            if !self.desk.still_loading(ticket) {
+                return None;
+            }
+            tracing::warn!(error = %err, failures, "the thread did not load; trying again");
+            wanted.on_screen(|effects| effects.load_failed(Some(err)))?;
+            let wait = retry_wait(failures);
+            failures = failures.saturating_add(1);
+            wanted.wait(|effects| effects.sleep(wait)).await?;
+            if !self.desk.still_loading(ticket) {
+                return None;
+            }
+        }
+    }
+
     /// Reads the flag colour of the thread on screen again. The store's
     /// change events do not carry it, so an undo needs this.
     pub async fn refresh_flag_color(&self) {
@@ -791,7 +838,8 @@ impl ThreadRun {
     }
 
     /// Fetches the whole thread and the bodies it lacks, then brings the
-    /// rest up to date.
+    /// rest up to date. `ticket` is the opening this belongs to, when it
+    /// is one: only an opening keeps trying a thread that would not load.
     ///
     /// The bodies the store lacked when the thread went on screen are
     /// asked for while the server is asked about the thread, not after it
@@ -803,31 +851,43 @@ impl ThreadRun {
     ///
     /// What the messages on show carry does not wait for the folded ones
     /// or for the server's answer about the thread.
-    async fn complete(&self, wanted: &Want<'_>, marked: HashSet<String>) {
+    async fn complete(
+        &self,
+        wanted: &Want<'_>,
+        marked: HashSet<String>,
+        ticket: Option<u64>,
+    ) {
         let (open_arrived, arrived) = oneshot::channel();
         let progress = Progress {
             marked,
             open_arrived: Some(open_arrived),
         };
-        futures::join!(self.complete_thread(wanted, progress), async {
+        futures::join!(self.complete_thread(wanted, progress, ticket), async {
             if arrived.await.is_ok() {
                 self.follow(wanted, Event::OpenArrived).await;
             }
         });
     }
 
-    async fn complete_thread(&self, wanted: &Want<'_>, mut progress: Progress) {
+    async fn complete_thread(
+        &self,
+        wanted: &Want<'_>,
+        mut progress: Progress,
+        ticket: Option<u64>,
+    ) {
         let target = wanted.target().clone();
         let (account_id, thread_id) = (target.account_id, target.thread_id.clone());
         let known = wanted
             .on_screen(|_| self.thread(OpenThread::missing_bodies))
             .flatten()
             .unwrap_or_default();
-        let (fresh, early) =
-            futures::join!(self.whole_thread(wanted, account_id, thread_id), async {
+        let (fresh, early) = futures::join!(
+            self.whole_thread(wanted, account_id, thread_id, ticket),
+            async {
                 self.fetch_bodies(wanted, account_id, known, &mut progress)
                     .await
-            },);
+            },
+        );
         let (Some(fresh), Some(early)) = (fresh, early) else {
             return;
         };
@@ -858,13 +918,9 @@ impl ThreadRun {
         wanted: &Want<'_>,
         account_id: AccountId,
         thread_id: String,
+        ticket: Option<u64>,
     ) -> Option<Vec<MessageMeta>> {
-        let ensured = wanted
-            .wait(|effects| effects.ensure_thread(account_id, thread_id.clone()))
-            .await?;
-        if let Err(err) = ensured {
-            tracing::info!(error = %err, "showing the stored copy of the thread");
-        }
+        self.ensure(wanted, ticket).await?;
         let fresh = wanted
             .wait(|effects| effects.thread_messages(account_id, thread_id))
             .await?;
