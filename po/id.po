@@ -488,7 +488,7 @@ msgstr "Buka Penguin Mail"
 msgid "New Message"
 msgstr "Pesan Baru"
 
-#: app/src/tray.rs:302 app/src/ui/sidebar.rs:2979 app/src/ui/window.rs:4353
+#: app/src/tray.rs:302 app/src/ui/sidebar.rs:2979 app/src/ui/window.rs:4370
 msgid "Check for Mail"
 msgstr "Periksa Email"
 
@@ -506,7 +506,7 @@ msgstr "Yang Baru di {version}"
 msgid "Check for Updates"
 msgstr "Periksa Pembaruan"
 
-#: app/src/tray.rs:323 app/src/ui/window.rs:4375
+#: app/src/tray.rs:323 app/src/ui/window.rs:4392
 #: app/src/ui/window/shortcuts.rs:761
 msgid "Quit"
 msgstr "Keluar"
@@ -549,7 +549,7 @@ msgstr "Yang Baru"
 msgid "Website"
 msgstr "Situs Web"
 
-#: app/src/ui/about.rs:263 app/src/ui/window.rs:4374
+#: app/src/ui/about.rs:263 app/src/ui/window.rs:4391
 msgid "Donate"
 msgstr "Donasi"
 
@@ -561,7 +561,7 @@ msgstr "Set ikon dan lisensinya"
 msgid "License"
 msgstr "Lisensi"
 
-#: app/src/ui/about.rs:300 app/src/ui/window.rs:4373
+#: app/src/ui/about.rs:300 app/src/ui/window.rs:4390
 msgid "About Penguin Mail"
 msgstr "Tentang Penguin Mail"
 
@@ -1076,7 +1076,7 @@ msgstr "Pakai lagi proyek Google Anda"
 
 #: app/src/ui/add_account.rs:4178 app/src/ui/contacts/mod.rs:295
 #: app/src/ui/contacts/mod.rs:581 app/src/ui/own_project.rs:761
-#: app/src/ui/preferences/google_route.rs:259 app/src/ui/window.rs:2593
+#: app/src/ui/preferences/google_route.rs:259 app/src/ui/window.rs:2610
 msgid "Open Google Cloud"
 msgstr "Buka Google Cloud"
 
@@ -1170,14 +1170,14 @@ msgstr "Jelaskan percakapan ini"
 msgid "Choose a Model"
 msgstr "Pilih Model"
 
-#: app/src/ui/assistant.rs:130 app/src/ui/window.rs:4494
-#: app/src/ui/window.rs:4495
+#: app/src/ui/assistant.rs:130 app/src/ui/window.rs:4511
+#: app/src/ui/window.rs:4512
 msgid "Detach"
 msgstr "Pisahkan"
 
 #: app/src/ui/assistant.rs:131 app/src/ui/contacts/photo.rs:77
 #: app/src/ui/key_import.rs:213 app/src/ui/key_import.rs:217
-#: app/src/ui/window.rs:5592 app/src/ui/window/cards.rs:503
+#: app/src/ui/window.rs:5609 app/src/ui/window/cards.rs:503
 msgid "Close"
 msgstr "Tutup"
 
@@ -1417,7 +1417,7 @@ msgstr "Edit {server}"
 #: app/src/ui/assistant_mcp_prefs.rs:137 app/src/ui/calendar/editor.rs:1835
 #: app/src/ui/composer/mod.rs:2847 app/src/ui/composer/recipients.rs:609
 #: app/src/ui/contacts/editor.rs:781 app/src/ui/message_actions.rs:235
-#: app/src/ui/sender_prefs.rs:215 app/src/ui/window.rs:4048
+#: app/src/ui/sender_prefs.rs:215 app/src/ui/window.rs:4065
 msgid "Remove"
 msgstr "Hapus"
 
@@ -2419,7 +2419,7 @@ msgstr "Zona waktu"
 #: app/src/ui/calendar/editor.rs:2095 app/src/ui/composer/mod.rs:505
 #: app/src/ui/rules/run.rs:76 app/src/ui/tasks/mod.rs:193
 #: app/src/ui/tasks/mod.rs:197 app/src/ui/thread_list.rs:500
-#: app/src/ui/thread_list.rs:506 app/src/ui/thread_list.rs:1602
+#: app/src/ui/thread_list.rs:506 app/src/ui/thread_list.rs:1639
 msgid "More"
 msgstr "Lainnya"
 
@@ -2842,7 +2842,7 @@ msgstr ""
 "Kalender ini dihapus dari daftar kalender Google Calendar di semua "
 "perangkat. Anda dapat berlangganan lagi nanti."
 
-#: app/src/ui/calendar/manage.rs:401 app/src/ui/conversation.rs:2554
+#: app/src/ui/calendar/manage.rs:401 app/src/ui/conversation.rs:2570
 #: app/src/ui/unsubscribe.rs:114
 msgid "Unsubscribe"
 msgstr "Berhenti Berlangganan"
@@ -3055,7 +3055,7 @@ msgstr[1] "{count} acara dihapus dari kalender Anda"
 #: app/src/ui/calendar/mod.rs:2488 app/src/ui/composer/mod.rs:1687
 #: app/src/ui/rules/run.rs:297 app/src/ui/theme_gallery.rs:465
 #: app/src/ui/undo_lane.rs:31 app/src/ui/undo_lane.rs:69
-#: app/src/ui/window.rs:4874 app/src/ui/window/cards.rs:151
+#: app/src/ui/window.rs:4891 app/src/ui/window/cards.rs:151
 #: app/src/ui/window/in_flight.rs:259 app/src/ui/window/scheduled.rs:98
 #: app/src/ui/window/shortcuts.rs:558
 msgid "Undo"
@@ -3484,7 +3484,7 @@ msgstr "Bisukan Pengingat"
 msgid "Original Color"
 msgstr "Warna Asli"
 
-#: app/src/ui/calendar/sidebar.rs:1711 app/src/ui/window.rs:4334
+#: app/src/ui/calendar/sidebar.rs:1711 app/src/ui/window.rs:4351
 msgid "Refresh"
 msgstr "Segarkan"
 
@@ -3779,7 +3779,7 @@ msgstr "Enkripsi"
 msgid "Request Read Receipt"
 msgstr "Minta Konfirmasi Baca"
 
-#: app/src/ui/composer/mod.rs:469 app/src/ui/conversation.rs:2182
+#: app/src/ui/composer/mod.rs:469 app/src/ui/conversation.rs:2198
 msgid "Choose a Time…"
 msgstr "Pilih Waktu…"
 
@@ -4595,7 +4595,7 @@ msgstr[1] ""
 #: app/src/ui/contacts_prefs.rs:297 app/src/ui/contacts_prefs.rs:306
 #: app/src/ui/preferences/google_route.rs:283 app/src/ui/sidebar.rs:486
 #: app/src/ui/sidebar.rs:958 app/src/ui/sidebar.rs:2269
-#: app/src/ui/window.rs:4354
+#: app/src/ui/window.rs:4371
 msgid "Contacts"
 msgstr "Kontak"
 
@@ -5297,7 +5297,7 @@ msgid "Export…"
 msgstr "Ekspor…"
 
 #: app/src/ui/conversation.rs:450 app/src/ui/conversation.rs:871
-#: app/src/ui/window.rs:4364
+#: app/src/ui/window.rs:4381
 msgid "Customize Toolbar…"
 msgstr "Sesuaikan Bilah Alat…"
 
@@ -5363,7 +5363,7 @@ msgid "Actions and shortcuts apply to all of them. Esc clears the selection."
 msgstr "Tindakan dan pintasan berlaku untuk semuanya. Esc menghapus pilihan."
 
 #: app/src/ui/conversation.rs:746 app/src/ui/conversation.rs:751
-#: app/src/ui/conversation.rs:2284 app/src/ui/tasks/make.rs:127
+#: app/src/ui/conversation.rs:2300 app/src/ui/tasks/make.rs:127
 #: app/src/ui/toolbar/customize.rs:29
 msgid "Add Task"
 msgstr "Tambah tugas"
@@ -5389,7 +5389,7 @@ msgid "Mark as Unread (Ctrl+Shift+U)"
 msgstr "Tandai Belum Dibaca (Ctrl+Shift+U)"
 
 #: app/src/ui/conversation.rs:767 app/src/ui/conversation.rs:771
-#: app/src/ui/conversation.rs:2228
+#: app/src/ui/conversation.rs:2244
 msgid "Flag (Ctrl+Shift+L)"
 msgstr "Beri Bendera (Ctrl+Shift+L)"
 
@@ -5520,39 +5520,39 @@ msgid_plural "{count} Messages Selected"
 msgstr[0] "{count} Pesan Dipilih"
 msgstr[1] "{count} Pesan Dipilih"
 
-#: app/src/ui/conversation.rs:2227
+#: app/src/ui/conversation.rs:2243
 msgid "Unflag (Ctrl+Shift+L)"
 msgstr "Hapus Bendera (Ctrl+Shift+L)"
 
-#: app/src/ui/conversation.rs:2240
+#: app/src/ui/conversation.rs:2256
 msgid "Mark as Read (U)"
 msgstr "Tandai Sudah Dibaca (U)"
 
-#: app/src/ui/conversation.rs:2241
+#: app/src/ui/conversation.rs:2257
 msgid "Mark as Unread (U)"
 msgstr "Tandai Belum Dibaca (U)"
 
-#: app/src/ui/conversation.rs:2282
+#: app/src/ui/conversation.rs:2298
 msgid "Task Added"
 msgstr "Tugas ditambahkan"
 
-#: app/src/ui/conversation.rs:2549
+#: app/src/ui/conversation.rs:2565
 msgid "This message is from a mailing list"
 msgstr "Pesan ini berasal dari milis"
 
-#: app/src/ui/conversation.rs:2559
+#: app/src/ui/conversation.rs:2575
 msgid "Hide for This Sender"
 msgstr "Sembunyikan untuk Pengirim Ini"
 
-#: app/src/ui/conversation.rs:2565
+#: app/src/ui/conversation.rs:2581
 msgid "Hide the Mailing List Notice for This Sender"
 msgstr "Sembunyikan Pemberitahuan Milis untuk Pengirim Ini"
 
-#: app/src/ui/conversation.rs:2627
+#: app/src/ui/conversation.rs:2643
 msgid "{color} (Ctrl+Alt+{number})"
 msgstr "{color} (Ctrl+Alt+{number})"
 
-#: app/src/ui/conversation.rs:2644 app/src/ui/window/message_menu.rs:281
+#: app/src/ui/conversation.rs:2660 app/src/ui/window/message_menu.rs:281
 msgid "Clear Flag"
 msgstr "Hapus Bendera"
 
@@ -5954,7 +5954,7 @@ msgstr ""
 msgid "Allow Hide My Email"
 msgstr "Izinkan Sembunyikan Email Saya"
 
-#: app/src/ui/hide_my_email.rs:655 app/src/ui/window.rs:4590
+#: app/src/ui/hide_my_email.rs:655 app/src/ui/window.rs:4607
 msgid "Add an account first"
 msgstr "Tambahkan akun terlebih dahulu"
 
@@ -7122,7 +7122,7 @@ msgstr ""
 "Notifikasi sebelum setiap acara, pada waktu yang ditentukan acara atau "
 "kalendernya"
 
-#: app/src/ui/preferences.rs:554 app/src/ui/window.rs:4338
+#: app/src/ui/preferences.rs:554 app/src/ui/window.rs:4355
 msgid "Show Declined Events"
 msgstr "Tampilkan Acara yang Ditolak"
 
@@ -7720,7 +7720,7 @@ msgstr "Akun Ini"
 #: app/src/ui/preferences/dialog.rs:27 app/src/ui/preferences/dialog.rs:33
 #: app/src/ui/preferences/dialog.rs:82 app/src/ui/preferences/dialog.rs:83
 #: app/src/ui/preferences/dialog.rs:354 app/src/ui/preferences/dialog.rs:356
-#: app/src/ui/window.rs:4371 app/src/ui/window/shortcuts.rs:733
+#: app/src/ui/window.rs:4388 app/src/ui/window/shortcuts.rs:733
 msgid "Preferences"
 msgstr "Preferensi"
 
@@ -8576,7 +8576,7 @@ msgstr "Balasan Otomatis…"
 msgid "Rules…"
 msgstr "Aturan…"
 
-#: app/src/ui/sidebar.rs:2890 app/src/ui/window.rs:4357
+#: app/src/ui/sidebar.rs:2890 app/src/ui/window.rs:4374
 msgid "Hide My Email…"
 msgstr "Sembunyikan Email Saya…"
 
@@ -8908,7 +8908,7 @@ msgstr "Tugas tidak dapat disimpan: {reason}"
 msgid "Added “{title}”"
 msgstr "“{title}” ditambahkan"
 
-#: app/src/ui/tasks/mod.rs:1164 app/src/ui/window.rs:4914
+#: app/src/ui/tasks/mod.rs:1164 app/src/ui/window.rs:4931
 msgid "Done: “{title}”"
 msgstr "Selesai: “{title}”"
 
@@ -9775,7 +9775,7 @@ msgstr "Tidak dapat memuat email: {reason}"
 msgid "Added {account}. Downloading mail…"
 msgstr "{account} ditambahkan. Mengunduh email…"
 
-#: app/src/ui/window.rs:402 app/src/ui/window.rs:3577
+#: app/src/ui/window.rs:402 app/src/ui/window.rs:3594
 msgid "{account} is signed in again."
 msgstr "{account} sudah masuk kembali."
 
@@ -9918,88 +9918,88 @@ msgstr[1] "{count} pesan dipindahkan ke Kotak Masuk"
 msgid "Penguin Mail (Demo)"
 msgstr "Penguin Mail (Demo)"
 
-#: app/src/ui/window.rs:1665
+#: app/src/ui/window.rs:1671
 msgid "Could not read accounts: {reason}"
 msgstr "Tidak dapat membaca akun: {reason}"
 
-#: app/src/ui/window.rs:1920
+#: app/src/ui/window.rs:1926
 msgid "Could not keep the certificate"
 msgstr "Sertifikat tidak dapat disimpan"
 
-#: app/src/ui/window.rs:2478
+#: app/src/ui/window.rs:2495
 msgid "Could not delete the mail: {reason}"
 msgstr "Tidak dapat menghapus email: {reason}"
 
-#: app/src/ui/window.rs:2591
+#: app/src/ui/window.rs:2608
 msgid "Turn On the {service}"
 msgstr "Aktifkan {service}"
 
-#: app/src/ui/window.rs:2796 app/src/ui/window.rs:2799
+#: app/src/ui/window.rs:2813 app/src/ui/window.rs:2816
 msgid "Move to Inbox"
 msgstr "Pindahkan ke Kotak Masuk"
 
-#: app/src/ui/window.rs:2976
+#: app/src/ui/window.rs:2993
 msgid "Search all folders"
 msgstr "Cari di semua folder"
 
-#: app/src/ui/window.rs:3040
+#: app/src/ui/window.rs:3057
 msgid "Select mail from one account to tag it."
 msgstr "Pilih email dari satu akun untuk memberinya tag."
 
-#: app/src/ui/window.rs:3052
+#: app/src/ui/window.rs:3069
 msgid "This account has no tags yet. Make one in Outlook."
 msgstr "Akun ini belum memiliki tag. Buat tag di Outlook."
 
-#: app/src/ui/window.rs:3173
+#: app/src/ui/window.rs:3190
 msgid "Add an account to reply or forward"
 msgstr "Tambahkan akun untuk membalas atau meneruskan"
 
-#: app/src/ui/window.rs:3182
+#: app/src/ui/window.rs:3199
 msgid "Could not load the message, so it was not forwarded."
 msgstr "Tidak dapat memuat pesan, jadi pesan tidak diteruskan."
 
-#: app/src/ui/window.rs:3309
+#: app/src/ui/window.rs:3326
 msgid "Could not include {file}: {reason}"
 msgstr "Tidak dapat menyertakan {file}: {reason}"
 
-#: app/src/ui/window.rs:3334
+#: app/src/ui/window.rs:3351
 msgid "Loading the message to forward…"
 msgstr "Memuat pesan yang akan diteruskan…"
 
-#: app/src/ui/window.rs:3431
+#: app/src/ui/window.rs:3448
 msgid "The server had already sent this message."
 msgstr "Server sudah mengirim pesan ini."
 
-#: app/src/ui/window.rs:3436
+#: app/src/ui/window.rs:3453
 msgid "This message was canceled in another app and is no longer in Drafts."
 msgstr "Pesan ini dibatalkan di aplikasi lain dan tidak lagi berada di Draf."
 
-#: app/src/ui/window.rs:3452 app/src/ui/window.rs:3475
+#: app/src/ui/window.rs:3469 app/src/ui/window.rs:3492
 msgid "Could not open the draft: {reason}"
 msgstr "Tidak dapat membuka draf: {reason}"
 
-#: app/src/ui/window.rs:3785
+#: app/src/ui/window.rs:3802
 msgid "This copy of Penguin Mail was built without Microsoft sign-in."
 msgstr "Salinan Penguin Mail ini dibuat tanpa dukungan masuk Microsoft."
 
-#: app/src/ui/window.rs:3800 app/src/ui/window.rs:3812
+#: app/src/ui/window.rs:3817 app/src/ui/window.rs:3829
 msgid "Continue in your browser"
 msgstr "Lanjutkan di peramban Anda"
 
-#: app/src/ui/window.rs:3863
+#: app/src/ui/window.rs:3880
 msgid "This copy of Penguin Mail was built without Google sign-in."
 msgstr "Salinan Penguin Mail ini dibuat tanpa dukungan masuk Google."
 
 #. Translators: Google is a name; keep it as it is.
-#: app/src/ui/window.rs:3866
+#: app/src/ui/window.rs:3883
 msgid "Set up your own Google project"
 msgstr "Siapkan proyek Google Anda sendiri"
 
-#: app/src/ui/window.rs:3885
+#: app/src/ui/window.rs:3902
 msgid "Get a Release"
 msgstr "Dapatkan Rilis"
 
-#: app/src/ui/window.rs:4009
+#: app/src/ui/window.rs:4026
 msgid ""
 "Could not check for messages the server holds to send later, so {account} "
 "stays: {reason}"
@@ -10007,110 +10007,110 @@ msgstr ""
 "Tidak dapat memeriksa pesan yang ditahan server untuk dikirim nanti, "
 "sehingga {account} tetap ada: {reason}"
 
-#: app/src/ui/window.rs:4027
+#: app/src/ui/window.rs:4044
 msgid "Could not check for unsent messages, so {account} stays: {reason}"
 msgstr ""
 "Pesan yang belum terkirim tidak bisa diperiksa, jadi {account} tetap ada: "
 "{reason}"
 
-#: app/src/ui/window.rs:4045
+#: app/src/ui/window.rs:4062
 msgid "Remove {account}?"
 msgstr "Hapus {account}?"
 
-#: app/src/ui/window.rs:4063
+#: app/src/ui/window.rs:4080
 msgid "Could not save its unsent messages, so {account} stays: {reason}"
 msgstr ""
 "Pesan yang belum terkirim tidak bisa disimpan, jadi {account} tetap ada: "
 "{reason}"
 
-#: app/src/ui/window.rs:4082
+#: app/src/ui/window.rs:4099
 msgid "Remove Anyway"
 msgstr "Tetap Hapus"
 
-#: app/src/ui/window.rs:4095
+#: app/src/ui/window.rs:4112
 msgid "Removed {account}"
 msgstr "{account} dihapus"
 
-#: app/src/ui/window.rs:4097
+#: app/src/ui/window.rs:4114
 msgid "Could not remove {account}: {reason}"
 msgstr "Tidak dapat menghapus {account}: {reason}"
 
-#: app/src/ui/window.rs:4347 app/src/ui/window.rs:4447
+#: app/src/ui/window.rs:4364 app/src/ui/window.rs:4464
 msgid "Assistant"
 msgstr "Asisten"
 
-#: app/src/ui/window.rs:4355
+#: app/src/ui/window.rs:4372
 msgid "Add Account…"
 msgstr "Tambahkan Akun…"
 
-#: app/src/ui/window.rs:4356
+#: app/src/ui/window.rs:4373
 msgid "New Smart Mailbox…"
 msgstr "Kotak Surat Cerdas Baru…"
 
-#: app/src/ui/window.rs:4368
+#: app/src/ui/window.rs:4385
 msgid "Customize Mailboxes…"
 msgstr "Sesuaikan Kotak Surat…"
 
-#: app/src/ui/window.rs:4372 app/src/ui/window/shortcuts.rs:1078
+#: app/src/ui/window.rs:4389 app/src/ui/window/shortcuts.rs:1078
 msgid "Keyboard Shortcuts"
 msgstr "Pintasan Papan Ketik"
 
-#: app/src/ui/window.rs:4381 app/src/ui/window.rs:4383
+#: app/src/ui/window.rs:4398 app/src/ui/window.rs:4400
 msgid "Main Menu"
 msgstr "Menu Utama"
 
-#: app/src/ui/window.rs:4459 app/src/ui/window.rs:4460
+#: app/src/ui/window.rs:4476 app/src/ui/window.rs:4477
 msgid "Dock"
 msgstr "Dock"
 
-#: app/src/ui/window.rs:4540
+#: app/src/ui/window.rs:4557
 msgid "Open a conversation first."
 msgstr "Buka percakapan terlebih dahulu."
 
-#: app/src/ui/window.rs:4591
+#: app/src/ui/window.rs:4608
 msgid "Add a mail account first"
 msgstr "Tambahkan akun email terlebih dahulu"
 
-#: app/src/ui/window.rs:4847
+#: app/src/ui/window.rs:4864
 msgid "Sent. Task done: {task}"
 msgstr "Terkirim. Tugas selesai: {task}"
 
-#: app/src/ui/window.rs:4851
+#: app/src/ui/window.rs:4868
 msgid "Sent. {count} task done"
 msgid_plural "Sent. {count} tasks done"
 msgstr[0] "Terkirim. {count} tugas selesai"
 msgstr[1] "Terkirim. {count} tugas selesai"
 
-#: app/src/ui/window.rs:5055
+#: app/src/ui/window.rs:5072
 msgid "The message did not load, so there is nothing to reply to yet"
 msgstr "Pesan tidak termuat, jadi belum ada yang bisa dibalas"
 
 #. Translators: {account} is an email address.
-#: app/src/ui/window.rs:5167
+#: app/src/ui/window.rs:5184
 msgid "The calendar and contacts of {account} are connected."
 msgstr "Kalender dan kontak {account} telah terhubung."
 
-#: app/src/ui/window.rs:5283
+#: app/src/ui/window.rs:5300
 msgid "Open a message from the person first"
 msgstr "Buka pesan dari orang tersebut terlebih dahulu"
 
-#: app/src/ui/window.rs:5474
+#: app/src/ui/window.rs:5491
 msgid "Penguin Mail shows the new language after a restart"
 msgstr "Penguin Mail menampilkan bahasa baru setelah dimulai ulang"
 
-#: app/src/ui/window.rs:5476 app/src/update/mod.rs:143
+#: app/src/ui/window.rs:5493 app/src/update/mod.rs:143
 msgid "Restart"
 msgstr "Mulai Ulang"
 
-#: app/src/ui/window.rs:5541
+#: app/src/ui/window.rs:5558
 msgid "Show Rules"
 msgstr "Tampilkan Aturan"
 
-#: app/src/ui/window.rs:5567
+#: app/src/ui/window.rs:5584
 msgid "Messages That Will Not Download"
 msgstr "Pesan yang Tidak Dapat Diunduh"
 
-#: app/src/ui/window.rs:5569
+#: app/src/ui/window.rs:5586
 msgid ""
 "Penguin Mail could not download these from {address}'s server. It tries "
 "again at each check, except for a message too large to download."
@@ -15497,47 +15497,52 @@ msgstr ""
 "menggunakan kunci Anda sendiri, dan komputer ini tidak menyimpan kunci atau "
 "sertifikat untuk {address}."
 
-#: client/src/render.rs:186
+#: client/src/render.rs:183
+#, fuzzy
+msgid "The messages did not load: {reason}. Penguin Mail will try again."
+msgstr "Ukuran pesan melebihi batas unduhan Penguin Mail."
+
+#: client/src/render.rs:196
 msgid "Summarize"
 msgstr "Ringkas"
 
-#: client/src/render.rs:187
+#: client/src/render.rs:197
 msgid "Explain"
 msgstr "Jelaskan"
 
-#: client/src/render.rs:316
+#: client/src/render.rs:326
 msgid "Show or hide this message"
 msgstr "Tampilkan atau sembunyikan pesan ini"
 
-#: client/src/render.rs:323
+#: client/src/render.rs:333
 msgid "Contact card for {person}"
 msgstr "Kartu kontak untuk {person}"
 
-#: client/src/render.rs:373
+#: client/src/render.rs:383
 msgid "Has an attachment"
 msgstr "Memiliki lampiran"
 
-#: client/src/render.rs:426
+#: client/src/render.rs:436
 msgid "{date}, {time}"
 msgstr "{date}, {time}"
 
-#: client/src/render.rs:447
+#: client/src/render.rs:457
 msgid "Loading…"
 msgstr "Memuat…"
 
-#: client/src/render.rs:452
+#: client/src/render.rs:462
 msgid "This message could not be loaded: {reason}"
 msgstr "Pesan ini tidak dapat dimuat: {reason}"
 
-#: client/src/render.rs:464
+#: client/src/render.rs:474
 msgid "This message could not be displayed"
 msgstr "Pesan ini tidak dapat ditampilkan"
 
-#: client/src/render.rs:482
+#: client/src/render.rs:492
 msgid "Possible phishing links"
 msgstr "Tautan yang mungkin melakukan phishing"
 
-#: client/src/render.rs:484
+#: client/src/render.rs:494
 msgid ""
 "This message contains potentially deceptive links. Check the destination "
 "before opening them."
@@ -15545,87 +15550,87 @@ msgstr ""
 "Pesan ini mengandung tautan yang mungkin menipu. Periksa tujuan sebelum "
 "membukanya."
 
-#: client/src/render.rs:557
+#: client/src/render.rs:567
 msgid "from"
 msgstr "dari"
 
-#: client/src/render.rs:568
+#: client/src/render.rs:578
 msgid "to"
 msgstr "kepada"
 
-#: client/src/render.rs:582
+#: client/src/render.rs:592
 msgid "delivered-to"
 msgstr "alamat pengiriman"
 
-#: client/src/render.rs:585
+#: client/src/render.rs:595
 msgid "cc"
 msgstr "cc"
 
-#: client/src/render.rs:589
+#: client/src/render.rs:599
 msgid "date"
 msgstr "tanggal"
 
-#: client/src/render.rs:591
+#: client/src/render.rs:601
 msgid "subject"
 msgstr "subjek"
 
-#: client/src/render.rs:593
+#: client/src/render.rs:603
 msgid "mailed-by"
 msgstr "dikirim oleh"
 
-#: client/src/render.rs:596
+#: client/src/render.rs:606
 msgid "signed-by"
 msgstr "ditandatangani oleh"
 
-#: client/src/render.rs:600
+#: client/src/render.rs:610
 msgid "security"
 msgstr "keamanan"
 
-#: client/src/render.rs:602
+#: client/src/render.rs:612
 msgid "Standard encryption (TLS)"
 msgstr "Enkripsi standar (TLS)"
 
-#: client/src/render.rs:607
+#: client/src/render.rs:617
 msgid "Not encrypted in transit"
 msgstr "Tidak dienkripsi saat transit"
 
-#: client/src/render.rs:677
+#: client/src/render.rs:687
 msgid "Quick Look"
 msgstr "Lihat Sekilas"
 
-#: client/src/render.rs:680
+#: client/src/render.rs:690
 msgid "Open {file}, {size}"
 msgstr "Buka {file}, {size}"
 
-#: client/src/render.rs:687
+#: client/src/render.rs:697
 msgid "Save {file}…"
 msgstr "Simpan {file}…"
 
-#: client/src/render.rs:694
+#: client/src/render.rs:704
 msgid "Save All ({count})"
 msgid_plural "Save All ({count})"
 msgstr[0] "Simpan Semua ({count})"
 msgstr[1] "Simpan Semua ({count})"
 
-#: client/src/render.rs:705
+#: client/src/render.rs:715
 msgid "Save every attachment to a folder"
 msgstr "Simpan semua lampiran ke folder"
 
-#: client/src/render.rs:783
+#: client/src/render.rs:793
 msgid "undisclosed recipients"
 msgstr "penerima dirahasiakan"
 
-#: client/src/render.rs:786
+#: client/src/render.rs:796
 msgid "{named}, and {count} other"
 msgid_plural "{named}, and {count} others"
 msgstr[0] "{named}, dan {count} lainnya"
 msgstr[1] "{named}, dan {count} lainnya"
 
-#: client/src/render.rs:805
+#: client/src/render.rs:815
 msgid "me ({address})"
 msgstr "saya ({address})"
 
-#: client/src/render.rs:807
+#: client/src/render.rs:817
 msgid "me"
 msgstr "saya"
 
@@ -18734,11 +18739,3 @@ msgstr "Pindahkan ke {folder}"
 
 #~ msgid "{date} ({year})"
 #~ msgstr "{date} ({year})"
-
-#, fuzzy
-#~ msgid "{calendar} in {account}"
-#~ msgstr "{calendar} ({account})"
-
-#, fuzzy
-#~ msgid "Looking…"
-#~ msgstr "Mencari…"

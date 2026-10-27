@@ -16,6 +16,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 - In a narrow window, the buttons above a message no longer push the window's close button out of sight. The ones that do not fit move into the More menu.
 - A Fastmail or other JMAP account no longer stops syncing after the computer wakes from sleep, which left its messages on “Loading…”.
 - Mail syncs again soon after the computer wakes from sleep, instead of staying stuck on a connection the server dropped.
+- A conversation found by search that does not load says why and tries again by itself, or at once when you click it again in the list. Once it loads, its newest message is open.
 
 ## 1.1.3 (2026-12-23)
 
