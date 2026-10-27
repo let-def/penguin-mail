@@ -29,6 +29,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 
 - With a larger or smaller text size set for the whole desktop, the event card in an invitation stays in its place, and a message's menu opens where you right-clicked.
 - When a Google sign-in fails, Penguin Mail says why. It could close or stop responding.
+- A conversation found by search that does not load says why and tries again by itself, or at once when you click it again in the list. Once it loads, its newest message is open.
 - When a message or a calendar week does not print, Penguin Mail now says so and why.
 - When you press Use It for a calendar or contacts server in Preferences and the server does not take it, Penguin Mail now says why. The button did nothing you could see. With a wrong password, the Edit window told you to add the account again; it now says that the server refused the user name or password.
 - Subscribing to a Google calendar with the link of its web page now says which link to copy instead. It showed "401 Unauthorized".
