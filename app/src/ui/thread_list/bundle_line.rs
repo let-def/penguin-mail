@@ -15,8 +15,8 @@ use mailrs_domain::ThreadSummary;
 use mailrs_domain::translate::{fill, fill_plural, gettext};
 
 use super::Row;
-use mailrs_client::format::relative_date;
 use crate::ui::thread_row::set_avatar_hue;
+use mailrs_client::format::relative_date;
 
 /// How many senders and subjects a summary shows.
 const SUMMARY_ROWS: usize = 3;
@@ -299,10 +299,13 @@ impl BundleLine {
                 &[("count", &count), ("topic", topic)],
             ),
         });
-        imp.chevron.get().expect("built in new").set_icon_name(Some(match shown.open {
-            true => "pan-up-symbolic",
-            false => "pan-down-symbolic",
-        }));
+        imp.chevron
+            .get()
+            .expect("built in new")
+            .set_icon_name(Some(match shown.open {
+                true => "pan-up-symbolic",
+                false => "pan-down-symbolic",
+            }));
         if let Kind::Summary(rows) = kind {
             self.fill_summary(rows);
         }
@@ -337,8 +340,15 @@ impl BundleLine {
                 names.push(name);
             }
         }
-        imp.names.get().expect("built in new").set_label(&names.join(", "));
-        let newest = rows.iter().map(|r| r.last_message_at).max().unwrap_or_default();
+        imp.names
+            .get()
+            .expect("built in new")
+            .set_label(&names.join(", "));
+        let newest = rows
+            .iter()
+            .map(|r| r.last_message_at)
+            .max()
+            .unwrap_or_default();
         imp.date
             .get()
             .expect("built in new")
