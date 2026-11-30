@@ -2015,7 +2015,6 @@ mod tests {
                 calendar: "work".into(),
                 muted: true,
             },
-            Change::ShowDeclinedEvents(true),
             Change::GroupTopics(false),
             Change::TopicSpan(crate::settings::TopicSpan::Week),
             Change::SkillEnabled {
