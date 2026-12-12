@@ -107,25 +107,29 @@ pub enum Action {
     /// The card for one sender, asked for by clicking their name.
     ShowContact(String),
     /// The menu for one message of the thread, asked for by a right click
-    /// or the Menu key. The point is where the pointer was, in the web
-    /// view's own coordinates.
+    /// or the Menu key. The point is where the pointer was, in the page's
+    /// CSS pixels, and `inner_width` the page's viewport width at that
+    /// moment, so the window can place the menu at the widget's own scale.
     MessageMenu {
         message_id: String,
         x: f64,
         y: f64,
+        inner_width: f64,
     },
     /// A web link the reader clicked in a message body.
     OpenLink(String),
-    /// The menu for a web or mail link in a message body, asked for by a
-    /// right click or the Menu key at the focused link. Carries the enclosing
-    /// `message_id` so the window can fall back to the message menu when
-    /// `href` has no usable address. The point is in the web view's own
-    /// coordinates.
+    /// The message's menu asked for from a web or mail link in its body,
+    /// by a right click or the Menu key at the focused link. The window
+    /// opens the message's own menu with the link's copy entries at its
+    /// head, or just the message's menu when `href` has no usable address.
+    /// The point is in the page's CSS pixels, and `inner_width` the page's
+    /// viewport width at that moment.
     LinkMenu {
         message_id: String,
         href: String,
         x: f64,
         y: f64,
+        inner_width: f64,
     },
     /// The translation card's button: translate the open message, or turn
     /// the translation it already has over.
@@ -147,8 +151,9 @@ pub enum Action {
 /// clicked.
 ///
 /// The `.menu` button on each message's header asks the same way. A web or
-/// mail link in an open message's body asks for its own menu through
-/// `mailrs:link/`, at the pointer, or at the focused link for the Menu key.
+/// mail link in an open message's body asks through `mailrs:link/` for the
+/// message's menu with the link's copy entries at its head, at the pointer,
+/// or at the focused link for the Menu key.
 ///
 /// A right click over selected words keeps WebKit's own menu, so Copy
 /// still works on a quotation the reader picked out. On macOS, WKWebView
@@ -162,7 +167,7 @@ const MENU_SCRIPT: &str = r#"(function () {
     var id = encodeURIComponent(article.id.substring(2));
     var link = document.createElement('a');
     link.href = 'mailrs:menu/' + id + '/' + Math.round(x) + '/' + Math.round(y) +
-      '/' + (++asked);
+      '/' + window.innerWidth + '/' + (++asked);
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -266,7 +271,7 @@ const MENU_SCRIPT: &str = r#"(function () {
     var id = encodeURIComponent(article.id.substring(2));
     var anchor = document.createElement('a');
     anchor.href = 'mailrs:link/' + id + '/' + Math.round(x) + '/' + Math.round(y) + '/' +
-      (++asked) + '/' + encodeURIComponent(link.href);
+      window.innerWidth + '/' + (++asked) + '/' + encodeURIComponent(link.href);
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -548,6 +553,9 @@ pub struct ConversationView {
     /// Where that menu last opened, in the web view's coordinates, so a
     /// popover an item leads to comes up in the same place.
     menu_at: Cell<(i32, i32)>,
+    /// Whether the press that asked for the menu may still be down, so
+    /// its release does not count as a click on the open menu.
+    menu_armed: Rc<Cell<bool>>,
     /// The popover an item led to, such as the label list. Held so the one
     /// before it lets go of the view.
     menu_popover: RefCell<Option<gtk::Popover>>,
@@ -892,6 +900,31 @@ impl ConversationView {
         menu_popover.set_has_arrow(false);
         menu_popover.set_halign(gtk::Align::Start);
         menu_popover.set_parent(&webview.widget());
+        // The press that asked for the menu can still be down when the
+        // menu comes up, and its release would count as a click on the
+        // item under the pointer. The controller in capture phase swallows
+        // that first release and lets every later one through; a press
+        // disarms it, so a menu opened by a key never eats the release of
+        // the next click.
+        let menu_armed = Rc::new(Cell::new(false));
+        {
+            let armed = Rc::clone(&menu_armed);
+            let guard = gtk::EventControllerLegacy::new();
+            guard.set_propagation_phase(gtk::PropagationPhase::Capture);
+            guard.connect_event(move |_, event| {
+                match event.event_type() {
+                    gdk::EventType::ButtonPress => {
+                        armed.set(false);
+                        glib::Propagation::Proceed
+                    }
+                    gdk::EventType::ButtonRelease if armed.replace(false) => {
+                        glib::Propagation::Stop
+                    }
+                    _ => glib::Propagation::Proceed,
+                }
+            });
+            menu_popover.add_controller(guard);
+        }
         let find = FindBar::new(&webview);
         let toolbar = adw::ToolbarView::new();
         toolbar.add_css_class("conversation-toolbar");
@@ -979,6 +1012,7 @@ impl ConversationView {
             toolbar_layout: RefCell::new(None),
             menu: menu_popover,
             menu_at: Cell::new((0, 0)),
+            menu_armed,
             menu_popover: RefCell::new(None),
             filter: RefCell::new(None),
             open: RefCell::new(None),
@@ -1184,17 +1218,27 @@ impl ConversationView {
     }
 
     /// Opens `model` as the menu for one message, at the point the reader
-    /// asked from. The page measures in CSS pixels and the widget in its
-    /// own, so the zoom level stands between the two.
-    pub fn popup_message_menu(&self, model: &gio::Menu, x: f64, y: f64) {
+    /// asked from. The point is the page's own, in CSS pixels, and
+    /// `inner_width` the page's viewport width at that moment: the two
+    /// against the widget's width say how many widget pixels one CSS
+    /// pixel takes, and the engine's zoom level stands in until the page
+    /// has said.
+    pub fn popup_message_menu(&self, model: &gio::Menu, x: f64, y: f64, inner_width: f64) {
         super::link_preview::clear(&self.webview);
-        let zoom = self.webview.zoom();
-        let at = ((x * zoom) as i32, (y * zoom) as i32);
+        let factor = web::css_to_widget(
+            f64::from(self.webview.widget().width()),
+            inner_width,
+            self.webview.zoom(),
+        );
+        let at = ((x * factor) as i32, (y * factor) as i32);
         self.menu_at.set(at);
         self.menu.set_menu_model(Some(model));
         self.menu
             .set_halign(opens_towards(at.0, self.webview.widget().width()));
         let rect = gdk::Rectangle::new(at.0, at.1, 1, 1);
+        // The press that asked can still be down when the menu comes up;
+        // its release must not land as a click on the open menu.
+        self.menu_armed.set(true);
         let _ = safe_popup_at(&self.menu, &rect);
     }
 
@@ -2283,16 +2327,22 @@ impl ConversationView {
                 message_id: message_id.to_string(),
             });
         } else if let Some(rest) = uri.strip_prefix("mailrs:menu/") {
-            if let Some((message_id, x, y)) = parse_menu_uri(rest) {
-                actions(Action::MessageMenu { message_id, x, y });
+            if let Some((message_id, x, y, inner_width)) = parse_menu_uri(rest) {
+                actions(Action::MessageMenu {
+                    message_id,
+                    x,
+                    y,
+                    inner_width,
+                });
             }
         } else if let Some(rest) = uri.strip_prefix("mailrs:link/") {
-            if let Some((message_id, href, x, y)) = parse_link_uri(rest) {
+            if let Some((message_id, href, x, y, inner_width)) = parse_link_uri(rest) {
                 actions(Action::LinkMenu {
                     message_id,
                     href,
                     x,
                     y,
+                    inner_width,
                 });
             }
         } else if let Some(message_id) = mailrs_client::render::source_of(uri) {
@@ -2562,17 +2612,26 @@ fn unescape_utf8(raw: &str) -> Option<String> {
     std::str::from_utf8(&bytes).ok().map(str::to_owned)
 }
 
-fn parse_menu_uri(rest: &str) -> Option<(String, f64, f64)> {
+fn parse_menu_uri(rest: &str) -> Option<(String, f64, f64, f64)> {
     let mut parts = rest.split('/');
-    let (id, x, y) = (parts.next()?, parts.next()?, parts.next()?);
+    let (id, x, y, inner) = (
+        parts.next()?,
+        parts.next()?,
+        parts.next()?,
+        parts.next()?,
+    );
     let message_id = unescape_utf8(id).filter(|id| !id.is_empty())?;
     let (x, y) = (x.parse().ok()?, y.parse().ok()?);
-    Some((message_id, x, y))
+    // The page's viewport width travels with the point. A menu that
+    // cannot read it falls back to the engine's zoom level.
+    let inner_width = inner.parse().ok().unwrap_or(0.0);
+    Some((message_id, x, y, inner_width))
 }
 
-fn parse_link_uri(rest: &str) -> Option<(String, String, f64, f64)> {
-    let mut parts = rest.splitn(5, '/');
-    let (id, x, y, _, href) = (
+fn parse_link_uri(rest: &str) -> Option<(String, String, f64, f64, f64)> {
+    let mut parts = rest.splitn(6, '/');
+    let (id, x, y, inner, _, href) = (
+        parts.next()?,
         parts.next()?,
         parts.next()?,
         parts.next()?,
@@ -2582,7 +2641,8 @@ fn parse_link_uri(rest: &str) -> Option<(String, String, f64, f64)> {
     let message_id = unescape_utf8(id).filter(|id| !id.is_empty())?;
     let (x, y) = (x.parse().ok()?, y.parse().ok()?);
     let href = unescape_utf8(href)?;
-    Some((message_id, href, x, y))
+    let inner_width = inner.parse().ok().unwrap_or(0.0);
+    Some((message_id, href, x, y, inner_width))
 }
 
 #[cfg(test)]
@@ -2633,21 +2693,24 @@ mod tests {
         ] {
             let encoded = gtk::glib::Uri::escape_string(id, None, false);
             assert_eq!(
-                parse_menu_uri(&format!("{encoded}/10/20/1")),
-                Some((id.to_string(), 10.0, 20.0))
+                parse_menu_uri(&format!("{encoded}/10/20/706/1")),
+                Some((id.to_string(), 10.0, 20.0, 706.0))
             );
             assert_eq!(
-                parse_link_uri(&format!("{encoded}/10/20/2/https%3A%2F%2Fexample.com")),
+                parse_link_uri(&format!(
+                    "{encoded}/10/20/706/2/https%3A%2F%2Fexample.com"
+                )),
                 Some((
                     id.to_string(),
                     "https://example.com".to_string(),
                     10.0,
-                    20.0
+                    20.0,
+                    706.0
                 ))
             );
         }
-        assert!(parse_menu_uri("%FF/10/20/1").is_none());
-        assert!(parse_link_uri("new/10/20/1/%FF").is_none());
+        assert!(parse_menu_uri("%FF/10/20/706/1").is_none());
+        assert!(parse_link_uri("new/10/20/706/1/%FF").is_none());
     }
 
     #[test]

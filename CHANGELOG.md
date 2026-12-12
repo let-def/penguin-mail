@@ -14,10 +14,14 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 
 - Files dropped onto a message you are writing attach to it, and pictures go into the text, wherever you drop them. Before, a file dropped onto the text added its file address instead.
 - Preview shows an HTML signature the way it goes out, with its layout, colors and pictures, instead of its plain text.
+- Right-clicking a link in a message opens the message's menu with Copy Link at the top, instead of a menu holding only the copy entries.
 
 ### Fixed
 
 - Mail from a Dovecot server whose mailbox keeps no change counters (the server log said it can't use MODSEQ) now loads, where the account used to stop syncing.
+- The event card in a message with an invitation now stays over its place on high-density screens, where it used to sit too far right and down.
+- A message's menu now opens at the point you right-clicked on high-density screens, instead of at stray positions.
+- A menu opened under the pointer no longer activates when the press that opened it is released.
 - On a Mac, files dragged from Finder onto a message attach to it.
 - Icons keep one consistent Adwaita style on desktops with another icon theme, such as Ubuntu's Yaru.
 - Saving a draft again no longer leaves the older versions in the conversation or in search results. Each version goes as soon as the next one is saved.
