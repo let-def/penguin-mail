@@ -1,9 +1,11 @@
-//! The menu a link inside a message body opens.
+//! The section a link inside a message body adds to its message's menu.
 //!
-//! A web link names its destination site, as the link preview does, and
-//! offers to copy the address, plus a copy without tracking parameters when
-//! it has any. A mail link offers to copy its address. [`entries`] decides
-//! what the menu holds with no widget in sight; the actions are in
+//! Right clicking a link opens the message's own menu, with the link's
+//! copy entries as the section it opens with: a web link names its
+//! destination site, as the link preview does, and offers to copy the
+//! address, plus a copy without tracking parameters when it has any. A
+//! mail link offers to copy its address. [`entries`] decides what the
+//! section holds with no widget in sight; the actions are in
 //! [`MESSAGE_ACTIONS`](super::shortcuts::MESSAGE_ACTIONS).
 
 use std::rc::Rc;
@@ -72,8 +74,10 @@ fn mailto_address(url: &Url) -> Option<String> {
 }
 
 impl MainWindow {
-    /// Opens the menu for `href` at the point the reader asked from, falling
-    /// back to the message menu when `href` is not a usable web or mail link.
+    /// Opens the menu for `href` at the point the reader asked from: the
+    /// message's own menu, with the link's copy entries as the section it
+    /// opens with. A href that is no usable web or mail link leaves the
+    /// message menu as it is.
     pub(super) fn open_link_menu(
         self: &Rc<Self>,
         view: &Rc<ConversationView>,
@@ -81,20 +85,18 @@ impl MainWindow {
         href: &str,
         x: f64,
         y: f64,
+        inner_width: f64,
     ) {
-        let Some((heading, items)) = entries(href) else {
-            self.open_message_menu(view, message_id, x, y);
-            return;
-        };
-        let section = gio::Menu::new();
-        for item in items {
-            let entry = gio::MenuItem::new(Some(&item.label), None);
-            entry.set_action_and_target_value(Some(item.action), Some(&item.text.to_variant()));
-            section.append_item(&entry);
-        }
-        let menu = gio::Menu::new();
-        menu.append_section(Some(&heading), &section);
-        view.popup_message_menu(&menu, x, y);
+        let leading = entries(href).map(|(heading, items)| {
+            let section = gio::Menu::new();
+            for item in items {
+                let entry = gio::MenuItem::new(Some(&item.label), None);
+                entry.set_action_and_target_value(Some(item.action), Some(&item.text.to_variant()));
+                section.append_item(&entry);
+            }
+            (heading, section)
+        });
+        self.open_message_menu(view, message_id, x, y, inner_width, leading);
     }
 
     /// Copies `text` and says so.

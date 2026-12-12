@@ -244,10 +244,19 @@ fn heading(message: &Message) -> String {
     }
 }
 
-/// The menu model for `message`, every item carrying its id.
-fn menu_model(message: &Message, groups: &[Vec<Item>]) -> gio::Menu {
+/// The menu model for `message`, every item carrying its id. `leading`
+/// is a section the menu opens with, as the link's copy entries do when
+/// the menu was asked for from a link.
+fn menu_model(
+    message: &Message,
+    groups: &[Vec<Item>],
+    leading: Option<&(String, gio::Menu)>,
+) -> gio::Menu {
     let message_id = &message.id;
     let menu = gio::Menu::new();
+    if let Some((heading, section)) = leading {
+        menu.append_section(Some(heading), section);
+    }
     for (index, group) in groups.iter().enumerate() {
         let section = gio::Menu::new();
         for item in group {
@@ -290,13 +299,16 @@ fn flag_colors(message_id: &str) -> gio::Menu {
 
 impl MainWindow {
     /// Opens the menu for one message of `view`, at the point the reader
-    /// asked from.
+    /// asked from. `leading` is a section the menu opens with, as the
+    /// link's copy entries do when the menu was asked for from a link.
     pub(super) fn open_message_menu(
         self: &Rc<Self>,
         view: &Rc<ConversationView>,
         message_id: &str,
         x: f64,
         y: f64,
+        inner_width: f64,
+        leading: Option<(String, gio::Menu)>,
     ) {
         let Some(message) = view.find(|open| message_of(open, message_id)) else {
             return;
@@ -305,7 +317,11 @@ impl MainWindow {
             return;
         };
         let offers = self.offers(target.account_id);
-        let model = menu_model(&message, &groups(&message, &self.mailbox_of(view), offers));
+        let model = menu_model(
+            &message,
+            &groups(&message, &self.mailbox_of(view), offers),
+            leading.as_ref(),
+        );
         let actions = self.settings_with(|s| s.message_actions.clone());
         if runs_actions(&message) && !actions.is_empty() {
             model.append_section(
@@ -313,7 +329,7 @@ impl MainWindow {
                 &crate::ui::message_actions::for_message(&actions, &message.id),
             );
         }
-        view.popup_message_menu(&model, x, y);
+        view.popup_message_menu(&model, x, y, inner_width);
     }
 
     /// Runs an archive, trash or mark on one message. It reads the same
