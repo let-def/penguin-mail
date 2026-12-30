@@ -1421,8 +1421,8 @@ impl ConversationView {
         missing
     }
 
-    /// Says why the thread did not load, in place of a count of no
-    /// messages, or with `None` that it did.
+    /// Remembers why the thread did not load, or with `None` clears it.
+    /// An empty thread stays on its loading line while the run retries.
     pub fn load_failed(&self, reason: Option<String>) {
         self.change(|open| open.take_load_failure(reason));
         self.render(false);

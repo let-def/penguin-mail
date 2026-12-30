@@ -235,9 +235,12 @@ pub struct OpenThread {
     pub checked_senders: HashSet<String>,
     /// Set once the user unsubscribed from this thread's list.
     pub unsubscribed: bool,
-    /// Why the server did not hand over the thread, while the store holds
-    /// none of it and the run tries again. The page says so in place of a
-    /// count of no messages.
+    /// Whether an empty stored thread is still waiting for the server, or
+    /// the run is between attempts. The page says “Loading…” rather than
+    /// calling an unknown count zero.
+    pub loading: bool,
+    /// The last error from the server, kept for the repeated-click retry.
+    /// The page does not show the raw error while it is retrying.
     pub load_failure: Option<String>,
     /// What the engine made of each protected message in this thread, by
     /// message id, once it has run. It stays here so redrawing the thread
@@ -327,6 +330,7 @@ impl OpenThread {
         if let Some(last) = messages.last() {
             expanded.insert(last.id.clone());
         }
+        let loading = messages.is_empty();
         OpenThread {
             account_id: target.account_id,
             thread_id: target.thread_id.clone(),
@@ -350,6 +354,7 @@ impl OpenThread {
             photos: HashMap::new(),
             checked_senders: HashSet::new(),
             unsubscribed: false,
+            loading,
             load_failure: None,
             marks: HashMap::new(),
             asked: HashSet::new(),
@@ -681,6 +686,10 @@ impl OpenThread {
             self.forget_sent_drafts(&fresh);
             self.messages = fresh;
         }
+        // The read has answered. Even an empty answer is a real count, so
+        // the loading line can give way to it.
+        self.loading = false;
+        self.load_failure = None;
         self.missing_bodies()
     }
 
@@ -736,8 +745,10 @@ impl OpenThread {
         !sent.is_empty()
     }
 
-    /// Says why the thread did not load, or with `None` that it did.
+    /// Remembers why the thread did not load, or with `None` clears it.
+    /// An empty thread stays on its loading line while the run retries.
     pub fn take_load_failure(&mut self, reason: Option<String>) {
+        self.loading = reason.is_some() && self.messages.is_empty();
         self.load_failure = reason;
     }
 
@@ -1077,6 +1088,7 @@ mod tests {
             photos: HashMap::new(),
             checked_senders: HashSet::new(),
             unsubscribed: false,
+            loading: false,
             load_failure: None,
             marks: HashMap::new(),
             asked: HashSet::new(),

@@ -14822,58 +14822,53 @@ msgstr ""
 "Ne seront pas envoyés. Certains sont dans les Brouillons, et ceux que le "
 "serveur n’a pas pu prendre sont ouverts pour que vous les enregistriez."
 
-#: client/src/render.rs:183
-#, fuzzy
-msgid "The messages did not load: {reason}. Penguin Mail will try again."
-msgstr "Le message dépasse la taille que Penguin Mail télécharge."
+#: client/src/render.rs:182 client/src/render.rs:455
+msgid "Loading…"
+msgstr "Chargement…"
 
-#: client/src/render.rs:187
+#: client/src/render.rs:185
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} message"
 msgstr[1] "{count} messages"
 
-#: client/src/render.rs:196
+#: client/src/render.rs:194
 msgid "Summarize"
 msgstr "Résumer"
 
-#: client/src/render.rs:197
+#: client/src/render.rs:195
 msgid "Explain"
 msgstr "Expliquer"
 
-#: client/src/render.rs:326
+#: client/src/render.rs:324
 msgid "Show or hide this message"
 msgstr "Afficher ou masquer ce message"
 
-#: client/src/render.rs:333
+#: client/src/render.rs:331
 msgid "Contact card for {person}"
 msgstr "Fiche de contact de {person}"
 
-#: client/src/render.rs:383
+#: client/src/render.rs:381
 msgid "Has an attachment"
 msgstr "A une pièce jointe"
 
-#: client/src/render.rs:436
+#: client/src/render.rs:434
 msgid "{date}, {time}"
 msgstr "{date}, {time}"
 
-#: client/src/render.rs:457
-msgid "Loading…"
-msgstr "Chargement…"
-
-#: client/src/render.rs:462
+#: client/src/render.rs:460
 msgid "This message could not be loaded: {reason}"
 msgstr "Ce message n’a pas pu être chargé : {reason}"
 
-#: client/src/render.rs:474
+#: client/src/render.rs:472
 msgid "This message could not be displayed"
 msgstr "Ce message n’a pas pu être affiché"
 
-#: client/src/render.rs:492
+#: client/src/render.rs:490
 msgid "Possible phishing links"
 msgstr "Liens potentiellement frauduleux"
 
-#: client/src/render.rs:494
+#: client/src/render.rs:492
 msgid ""
 "This message contains potentially deceptive links. Check the destination "
 "before opening them."
@@ -14881,87 +14876,87 @@ msgstr ""
 "Ce message contient des liens potentiellement trompeurs. Vérifiez leur "
 "destination avant de les ouvrir."
 
-#: client/src/render.rs:567
+#: client/src/render.rs:565
 msgid "from"
 msgstr "de"
 
-#: client/src/render.rs:578
+#: client/src/render.rs:576
 msgid "to"
 msgstr "à"
 
-#: client/src/render.rs:592
+#: client/src/render.rs:590
 msgid "delivered-to"
 msgstr "adresse de livraison"
 
-#: client/src/render.rs:595
+#: client/src/render.rs:593
 msgid "cc"
 msgstr "cc"
 
-#: client/src/render.rs:599
+#: client/src/render.rs:597
 msgid "date"
 msgstr "date"
 
-#: client/src/render.rs:601
+#: client/src/render.rs:599
 msgid "subject"
 msgstr "objet"
 
-#: client/src/render.rs:603
+#: client/src/render.rs:601
 msgid "mailed-by"
 msgstr "envoyé par"
 
-#: client/src/render.rs:606
+#: client/src/render.rs:604
 msgid "signed-by"
 msgstr "signé par"
 
-#: client/src/render.rs:610
+#: client/src/render.rs:608
 msgid "security"
 msgstr "sécurité"
 
-#: client/src/render.rs:612
+#: client/src/render.rs:610
 msgid "Standard encryption (TLS)"
 msgstr "Chiffrement standard (TLS)"
 
-#: client/src/render.rs:617
+#: client/src/render.rs:615
 msgid "Not encrypted in transit"
 msgstr "Non chiffré pendant le transfert"
 
-#: client/src/render.rs:687
+#: client/src/render.rs:685
 msgid "Quick Look"
 msgstr "Aperçu rapide"
 
-#: client/src/render.rs:690
+#: client/src/render.rs:688
 msgid "Open {file}, {size}"
 msgstr "Ouvrir {file}, {size}"
 
-#: client/src/render.rs:697
+#: client/src/render.rs:695
 msgid "Save {file}…"
 msgstr "Enregistrer {file}…"
 
-#: client/src/render.rs:704
+#: client/src/render.rs:702
 msgid "Save All ({count})"
 msgid_plural "Save All ({count})"
 msgstr[0] "Tout enregistrer ({count})"
 msgstr[1] "Tout enregistrer ({count})"
 
-#: client/src/render.rs:715
+#: client/src/render.rs:713
 msgid "Save every attachment to a folder"
 msgstr "Enregistrer toutes les pièces jointes dans un dossier"
 
-#: client/src/render.rs:793
+#: client/src/render.rs:791
 msgid "undisclosed recipients"
 msgstr "destinataires non divulgués"
 
-#: client/src/render.rs:796
+#: client/src/render.rs:794
 msgid "{named}, and {count} other"
 msgid_plural "{named}, and {count} others"
 msgstr[0] "{named}, et {count} autre"
 msgstr[1] "{named}, et {count} autres"
 
-#: client/src/render.rs:815
+#: client/src/render.rs:813
 msgid "me ({address})"
 msgstr "moi ({address})"
 
-#: client/src/render.rs:817
+#: client/src/render.rs:815
 msgid "me"
 msgstr "moi"
 
@@ -18960,6 +18955,10 @@ msgstr "Marquer comme non indésirable"
 #: sync/src/triage.rs:70
 msgid "Move to {folder}"
 msgstr "Déplacer vers {folder}"
+
+#, fuzzy
+#~ msgid "The messages did not load: {reason}. Penguin Mail will try again."
+#~ msgstr "Le message dépasse la taille que Penguin Mail télécharge."
 
 #~ msgid ""
 #~ "Google may say \"Google hasn't verified this app\". Click Advanced, then "

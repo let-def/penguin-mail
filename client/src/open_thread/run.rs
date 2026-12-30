@@ -319,8 +319,8 @@ pub trait Effects {
     /// The messages as the store has them; gives back the ids whose
     /// bodies are still missing.
     fn messages_arrived(&self, fresh: Vec<MessageMeta>) -> Vec<String>;
-    /// Says on the page why the thread did not load, or with `None`
-    /// takes that back.
+    /// Remembers why the thread did not load, or with `None` clears it.
+    /// An empty thread stays on its loading line while it retries.
     fn load_failed(&self, reason: Option<String>);
     /// Replaces the messages; answers whether the ids changed.
     fn replace_messages(&self, fresh: Vec<MessageMeta>) -> bool;
@@ -783,10 +783,10 @@ impl ThreadRun {
 
     /// Asks for the whole thread to be stored. A thread the store holds
     /// none of has nothing to show until the server answers, so when that
-    /// fails the page says why and the opening tries again, waiting longer
-    /// each time, for as long as the reader stays on it and opens it no
-    /// second time. A newer opening, from the row clicked again, starts
-    /// its own tries at once. `None` once the reader has moved on.
+    /// fails the page keeps its loading line and the opening tries again,
+    /// waiting longer each time, for as long as the reader stays on it and
+    /// opens it no second time. A newer opening, from the row clicked again,
+    /// starts its own tries at once. `None` once the reader has moved on.
     async fn ensure(&self, wanted: &Want<'_>, ticket: Option<u64>) -> Option<()> {
         let target = wanted.target().clone();
         let mut failures = 0u32;
@@ -795,9 +795,6 @@ impl ThreadRun {
                 .wait(|effects| effects.ensure_thread(target.account_id, target.thread_id.clone()))
                 .await?;
             let Err(err) = ensured else {
-                if failures > 0 {
-                    wanted.on_screen(|effects| effects.load_failed(None))?;
-                }
                 return Some(());
             };
             let empty = self.thread(|open| open.messages.is_empty()) == Some(true);

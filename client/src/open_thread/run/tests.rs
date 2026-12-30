@@ -2372,7 +2372,7 @@ fn unstored() -> std::rc::Rc<FakeWindow> {
 }
 
 #[tokio::test]
-async fn a_thread_that_did_not_load_says_why_and_tries_again_until_it_does() {
+async fn a_thread_that_did_not_load_waits_and_tries_again_until_it_does() {
     let window = unstored();
     window.with(|screen| screen.ensure_fails = 2);
     window.run().open(row(THREAD)).await;
@@ -2380,20 +2380,32 @@ async fn a_thread_that_did_not_load_says_why_and_tries_again_until_it_does() {
     assert_eq!(steps.iter().filter(|s| **s == Step::Ensure).count(), 3);
     // The two-second wait is the Mark as Read delay, once the thread came.
     assert_eq!(window.with(|screen| screen.waits.clone()), [15, 30, 2]);
-    let said = window.with(|screen| {
-        screen
-            .loads
-            .iter()
-            .any(|page| page.contains("The messages did not load: the server is busy."))
-    });
-    assert!(said, "the page said why while it waited");
-    assert_eq!(window.open(|open| open.load_failure.clone()), Some(None));
-    let page = window.with(|screen| screen.document.as_ref().expect("a page").html(""));
+    let loads = window.with(|screen| screen.loads.clone());
     assert!(
-        !page.contains("did not load"),
-        "the reason went once it loaded"
+        loads.first().is_some_and(|page| {
+            page.contains("Loading…") && !page.contains("0 messages")
+        }),
+        "the first page waits instead of saying zero"
     );
+    assert!(
+        loads.iter().all(|page| !page.contains("did not load")),
+        "the raw error stays out of the page"
+    );
+    assert_eq!(window.open(|open| open.load_failure.clone()), Some(None));
+    assert_eq!(window.open(|open| open.loading), Some(false));
+    let page = window.with(|screen| screen.document.as_ref().expect("a page").html(""));
+    assert!(!page.contains("did not load"), "{page}");
     assert!(page.contains("id=\"m-m1\""), "the message came");
+}
+
+#[tokio::test]
+async fn an_empty_thread_shows_zero_only_after_the_server_answers() {
+    let window = unstored();
+    window.with(|screen| screen.messages.clear());
+    window.run().open(row(THREAD)).await;
+    let page = window.page();
+    assert!(page.contains("0 messages"), "{page}");
+    assert!(!page.contains("Loading…"), "{page}");
 }
 
 #[tokio::test]

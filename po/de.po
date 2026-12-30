@@ -14873,58 +14873,53 @@ msgstr ""
 "Werden nicht gesendet. Einige liegen in den Entwürfen, und die, die der "
 "Server nicht annehmen konnte, sind zum Speichern für Sie geöffnet."
 
-#: client/src/render.rs:183
-#, fuzzy
-msgid "The messages did not load: {reason}. Penguin Mail will try again."
-msgstr "Die Nachricht ist größer als das, was Penguin Mail herunterlädt."
+#: client/src/render.rs:182 client/src/render.rs:455
+msgid "Loading…"
+msgstr "Wird geladen …"
 
-#: client/src/render.rs:187
+#: client/src/render.rs:185
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} Nachricht"
 msgstr[1] "{count} Nachrichten"
 
-#: client/src/render.rs:196
+#: client/src/render.rs:194
 msgid "Summarize"
 msgstr "Zusammenfassen"
 
-#: client/src/render.rs:197
+#: client/src/render.rs:195
 msgid "Explain"
 msgstr "Erklären"
 
-#: client/src/render.rs:326
+#: client/src/render.rs:324
 msgid "Show or hide this message"
 msgstr "Diese Nachricht ein- oder ausblenden"
 
-#: client/src/render.rs:333
+#: client/src/render.rs:331
 msgid "Contact card for {person}"
 msgstr "Kontaktkarte für {person}"
 
-#: client/src/render.rs:383
+#: client/src/render.rs:381
 msgid "Has an attachment"
 msgstr "Hat einen Anhang"
 
-#: client/src/render.rs:436
+#: client/src/render.rs:434
 msgid "{date}, {time}"
 msgstr "{date}, {time}"
 
-#: client/src/render.rs:457
-msgid "Loading…"
-msgstr "Wird geladen …"
-
-#: client/src/render.rs:462
+#: client/src/render.rs:460
 msgid "This message could not be loaded: {reason}"
 msgstr "Diese Nachricht konnte nicht geladen werden: {reason}"
 
-#: client/src/render.rs:474
+#: client/src/render.rs:472
 msgid "This message could not be displayed"
 msgstr "Diese Nachricht konnte nicht angezeigt werden"
 
-#: client/src/render.rs:492
+#: client/src/render.rs:490
 msgid "Possible phishing links"
 msgstr "Mögliche Phishing-Links"
 
-#: client/src/render.rs:494
+#: client/src/render.rs:492
 msgid ""
 "This message contains potentially deceptive links. Check the destination "
 "before opening them."
@@ -14932,87 +14927,87 @@ msgstr ""
 "Diese Nachricht enthält möglicherweise irreführende Links. Prüfen Sie das "
 "Ziel, bevor Sie sie öffnen."
 
-#: client/src/render.rs:567
+#: client/src/render.rs:565
 msgid "from"
 msgstr "von"
 
-#: client/src/render.rs:578
+#: client/src/render.rs:576
 msgid "to"
 msgstr "an"
 
-#: client/src/render.rs:592
+#: client/src/render.rs:590
 msgid "delivered-to"
 msgstr "Zustelladresse"
 
-#: client/src/render.rs:595
+#: client/src/render.rs:593
 msgid "cc"
 msgstr "cc"
 
-#: client/src/render.rs:599
+#: client/src/render.rs:597
 msgid "date"
 msgstr "Datum"
 
-#: client/src/render.rs:601
+#: client/src/render.rs:599
 msgid "subject"
 msgstr "Betreff"
 
-#: client/src/render.rs:603
+#: client/src/render.rs:601
 msgid "mailed-by"
 msgstr "gesendet über"
 
-#: client/src/render.rs:606
+#: client/src/render.rs:604
 msgid "signed-by"
 msgstr "signiert von"
 
-#: client/src/render.rs:610
+#: client/src/render.rs:608
 msgid "security"
 msgstr "Sicherheit"
 
-#: client/src/render.rs:612
+#: client/src/render.rs:610
 msgid "Standard encryption (TLS)"
 msgstr "Standardverschlüsselung (TLS)"
 
-#: client/src/render.rs:617
+#: client/src/render.rs:615
 msgid "Not encrypted in transit"
 msgstr "Bei der Übertragung nicht verschlüsselt"
 
-#: client/src/render.rs:687
+#: client/src/render.rs:685
 msgid "Quick Look"
 msgstr "Schnellansicht"
 
-#: client/src/render.rs:690
+#: client/src/render.rs:688
 msgid "Open {file}, {size}"
 msgstr "{file} öffnen, {size}"
 
-#: client/src/render.rs:697
+#: client/src/render.rs:695
 msgid "Save {file}…"
 msgstr "{file} speichern…"
 
-#: client/src/render.rs:704
+#: client/src/render.rs:702
 msgid "Save All ({count})"
 msgid_plural "Save All ({count})"
 msgstr[0] "Alle speichern ({count})"
 msgstr[1] "Alle speichern ({count})"
 
-#: client/src/render.rs:715
+#: client/src/render.rs:713
 msgid "Save every attachment to a folder"
 msgstr "Alle Anhänge in einem Ordner speichern"
 
-#: client/src/render.rs:793
+#: client/src/render.rs:791
 msgid "undisclosed recipients"
 msgstr "Nicht genannte Empfänger"
 
-#: client/src/render.rs:796
+#: client/src/render.rs:794
 msgid "{named}, and {count} other"
 msgid_plural "{named}, and {count} others"
 msgstr[0] "{named} und {count} weitere Person"
 msgstr[1] "{named} und {count} weitere Personen"
 
-#: client/src/render.rs:815
+#: client/src/render.rs:813
 msgid "me ({address})"
 msgstr "ich ({address})"
 
-#: client/src/render.rs:817
+#: client/src/render.rs:815
 msgid "me"
 msgstr "ich"
 
@@ -19030,6 +19025,10 @@ msgstr "Als kein Spam markieren"
 #: sync/src/triage.rs:70
 msgid "Move to {folder}"
 msgstr "Nach {folder} verschieben"
+
+#, fuzzy
+#~ msgid "The messages did not load: {reason}. Penguin Mail will try again."
+#~ msgstr "Die Nachricht ist größer als das, was Penguin Mail herunterlädt."
 
 #~ msgid ""
 #~ "Google may say \"Google hasn't verified this app\". Click Advanced, then "

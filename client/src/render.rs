@@ -100,9 +100,9 @@ pub struct Head<'a> {
     pub count: usize,
     /// Whether remote images and styles may load.
     pub allow_remote: bool,
-    /// Why none of the thread's messages could load, while the run tries
-    /// again. It takes the place of the count, which would say none.
-    pub failed: Option<&'a str>,
+    /// Whether the whole thread is still loading or between attempts.
+    /// The count stays hidden until the fetch answers.
+    pub loading: bool,
 }
 
 /// A whole thread, for the tests that read one page at once.
@@ -127,7 +127,7 @@ pub fn render(conversation: &Conversation, theme: &Theme) -> String {
             subject: conversation.subject,
             count: conversation.messages.len(),
             allow_remote: conversation.allow_remote,
-            failed: None,
+            loading: false,
         },
         theme,
     );
@@ -178,17 +178,15 @@ pub fn head(conversation: &Head, theme: &Theme) -> String {
         conversation.subject.to_string()
     };
     let count = conversation.count;
-    let many = match conversation.failed {
-        Some(reason) => fill(
-            &gettext("The messages did not load: {reason}. Penguin Mail will try again."),
-            &[("reason", reason)],
-        ),
-        None => fill_plural(
+    let many = if conversation.loading {
+        gettext("Loading…")
+    } else {
+        fill_plural(
             "{count} message",
             "{count} messages",
             count,
             &[("count", &count.to_string())],
-        ),
+        )
     };
     let offer = if theme.summarize {
         format!(
@@ -2656,6 +2654,25 @@ mod tests {
     }
 
     #[test]
+    fn an_empty_thread_waits_for_loading_instead_of_showing_zero() {
+        let head = |loading| {
+            super::head(
+                &Head {
+                    subject: "Rent",
+                    count: 0,
+                    allow_remote: false,
+                    loading,
+                },
+                &theme(),
+            )
+        };
+        let loading = head(true);
+        assert!(loading.contains("Loading…"), "{loading}");
+        assert!(!loading.contains("0 messages"), "{loading}");
+        assert!(head(false).contains("0 messages"));
+    }
+
+    #[test]
     fn the_head_offers_summarize_only_when_asked() {
         let head = |summarize| {
             super::head(
@@ -2663,7 +2680,7 @@ mod tests {
                     subject: "Rent",
                     count: 2,
                     allow_remote: false,
-                    failed: None,
+                    loading: false,
                 },
                 &Theme {
                     summarize,

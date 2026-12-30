@@ -372,11 +372,12 @@ impl OpenThread {
     /// puts it on screen.
     pub fn page(&mut self, theme: &Theme) -> Page {
         let mut drawn = std::mem::take(&mut self.drawn);
+        let loading = self.loading || self.load_failure.is_some();
         let head = HeadInputs {
             subject: self.subject.clone(),
             count: self.messages.len(),
             allow_remote: self.images_allowed,
-            failed: self.load_failure.clone(),
+            loading,
             theme: theme.clone(),
         };
         let (head_kept, head_html) = match drawn.head.take() {
@@ -387,7 +388,7 @@ impl OpenThread {
                         subject: &self.subject,
                         count: self.messages.len(),
                         allow_remote: self.images_allowed,
-                        failed: self.load_failure.as_deref(),
+                        loading,
                     },
                     theme,
                 )
@@ -757,7 +758,7 @@ struct HeadInputs {
     subject: String,
     count: usize,
     allow_remote: bool,
-    failed: Option<String>,
+    loading: bool,
     theme: Theme,
 }
 
