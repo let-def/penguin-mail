@@ -821,7 +821,12 @@ impl ListingRun {
                 return;
             }
             match stored {
-                Ok(found) if !found.rows.is_empty() => this.put_rows(ticket, found),
+                // A refresh keeps the rows already on screen. Putting the
+                // stored subset up first makes a conversation fetch look
+                // like a new search.
+                Ok(found) if spinner && !found.rows.is_empty() => {
+                    this.put_rows(ticket, found)
+                }
                 Err(err) => tracing::warn!(error = %err, "could not search the stored mail"),
                 Ok(_) if spinner => this.pane.loading(),
                 Ok(_) => {}

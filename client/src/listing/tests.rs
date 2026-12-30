@@ -57,6 +57,30 @@ async fn a_search_stopped_mid_answer_never_lands() {
     assert_eq!(fake.ids(), ["invoices-server"]);
 }
 
+/// A refresh keeps the server's rows on screen while the next answer is
+/// out, rather than replacing them with the stored subset first.
+#[tokio::test]
+async fn a_search_refresh_keeps_rows_until_the_server_answers() {
+    let (fake, run) = Fake::new();
+    run.search("invoice".into());
+    fake.settle().await;
+    assert_eq!(fake.ids(), ["invoice-server"]);
+
+    let server = fake.hold(Call::ServerSearch);
+    run.reload();
+    let settling = fake.settle();
+    pin_mut!(settling);
+    assert!(poll!(settling.as_mut()).is_pending());
+    assert_eq!(
+        fake.ids(),
+        ["invoice-server"],
+        "the stored subset replaced the current rows"
+    );
+    server.send(()).unwrap();
+    settling.await;
+    assert_eq!(fake.ids(), ["invoice-server"]);
+}
+
 /// A notification opens a thread while another mailbox is on screen: the
 /// inbox comes on screen and the thread is selected once its rows land.
 #[tokio::test]
